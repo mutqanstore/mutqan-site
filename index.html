@@ -22,6 +22,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="متقن">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -132,6 +137,10 @@ footer a:hover{color:#fff}
 .prod .buy{max-width:340px}
 
 .ai-sub{font-size:14px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.install-bar{position:fixed;bottom:84px;inset-inline-start:16px;z-index:60;display:flex;align-items:center;gap:6px;background:#0B1F1B;color:#EAF4F0;border:1px solid #265246;border-radius:999px;padding:7px 12px;font-size:13.5px;box-shadow:0 12px 26px rgba(11,31,27,.28)}
+.install-bar button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 4px}
+.install-bar .ib-main{font-weight:600}
+.install-bar .ib-close{font-size:16px;line-height:1;opacity:.7}
 </style>
 </head>
 <body>
@@ -590,6 +599,34 @@ document.querySelectorAll('.orderlink').forEach(function(b){
     }catch(err){}
     window.open(WA+'?text='+encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
+})();
+</script>
+
+<div id="installBar" class="install-bar" hidden>
+  <button id="installBtn" class="ib-main" type="button">ثبّت التطبيق</button>
+  <button id="installClose" class="ib-close" type="button" aria-label="إغلاق">×</button>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var bar=document.getElementById('installBar'), btn=document.getElementById('installBtn'), close=document.getElementById('installClose');
+  if(!bar||!btn) return;
+  var deferred=null;
+  if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ bar.hidden=true; return; }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e; bar.hidden=false;
+  });
+  btn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; bar.hidden=true; });
+  });
+  if(close) close.addEventListener('click', function(){ bar.hidden=true; });
+  window.addEventListener('appinstalled', function(){ bar.hidden=true; });
 })();
 </script>
 </body>

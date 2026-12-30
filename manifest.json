@@ -1,0 +1,52 @@
+{
+  "name": "متقن — مواقع ومتاجر ومساعد واتساب",
+  "short_name": "متقن",
+  "description": "متقن تنفّذ صفحات هبوط ومتاجر ومواقع ومساعد واتساب للمشاريع الصغيرة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1F1B",
+  "theme_color": "#0B1F1B",
+  "icons": [
+    {
+      "src": "favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "سوق متقن",
+      "short_name": "المتجر",
+      "description": "تصفح منتجات سوق متقن",
+      "url": "./store/",
+      "icons": [
+        {
+          "src": "favicon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
