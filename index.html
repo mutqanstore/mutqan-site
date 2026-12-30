@@ -501,9 +501,7 @@ footer a:hover{color:#fff}
       <h2>قول لنا محتاج إيه، ونرد عليك بنفس اليوم</h2>
       <p class="sub">سيب اسمك ورقم واتسابك واختار الخدمة. هنا مفيش دفع: بنرد عليك بسعر ومدة واضحة، وبعدها تدفع بأمان من صفحة الخدمة على بيهيب.</p>
 
-      <form action='/thanks' class='order-form' method='POST' name='order'>
-        <input type="hidden" name="form-name" value="order">
-        <p class="hidden-field"><label>لا تملأ هذا الحقل<input name="bot-field"></label></p>
+      <form class='order-form' id='orderForm'>
         <div class="fields">
           <label class="field"><span>الاسم</span><input type="text" name="name" required placeholder="اسمك"></label>
           <label class="field"><span>رقم الواتساب</span><input type="tel" name="phone" required placeholder="+962 7X XXX XXXX" dir="ltr"></label>
@@ -566,6 +564,26 @@ document.querySelectorAll('.orderlink').forEach(function(b){
     setTimeout(function(){ var n=document.querySelector('input[name="name"]'); if(n){ n.focus({preventScroll:true}); } }, 450);
   });
 });
+
+(function(){
+  var f=document.getElementById('orderForm');
+  if(!f) return;
+  var WA='https://wa.me/962778839899';
+  var fields=[['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','محتاجه امتى؟'],['details','تفاصيل الطلب']];
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var lines=['طلب جديد من موقع متقن'];
+    fields.forEach(function(p){
+      var el=f.querySelector('[name="'+p[0]+'"]');
+      if(!el) return;
+      var val;
+      if(el.tagName==='SELECT'){ val=(el.options[el.selectedIndex]||{}).text||''; } else { val=el.value||''; }
+      val=val.trim();
+      if(val) lines.push(p[1]+': '+val);
+    });
+    window.open(WA+'?text='+encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+})();
 </script>
 </body>
 </html>
