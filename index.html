@@ -570,17 +570,24 @@ document.querySelectorAll('.orderlink').forEach(function(b){
   if(!f) return;
   var WA='https://wa.me/962778839899';
   var fields=[['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','محتاجه امتى؟'],['details','تفاصيل الطلب']];
+  var FS='https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var lines=['طلب جديد من موقع متقن'];
+    var data={};
     fields.forEach(function(p){
       var el=f.querySelector('[name="'+p[0]+'"]');
       if(!el) return;
       var val;
       if(el.tagName==='SELECT'){ val=(el.options[el.selectedIndex]||{}).text||''; } else { val=el.value||''; }
       val=val.trim();
-      if(val) lines.push(p[1]+': '+val);
+      if(val){ lines.push(p[1]+': '+val); data[p[0]]=val; }
     });
+    // نسخة على الإيميل — fire and forget: لو فشلت، واتساب بيفتح عادي
+    try{
+      data._subject='طلب جديد من موقع متقن';
+      fetch(FS,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),keepalive:true})['catch'](function(){});
+    }catch(err){}
     window.open(WA+'?text='+encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 })();
