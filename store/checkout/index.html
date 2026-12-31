@@ -46,7 +46,7 @@
       <div class="formbox" style="margin-top:18px">
         <h2 style="font-size:18px;margin:0 0 10px">بياناتك</h2>
         <div id="coDetails" class="small" style="line-height:2"></div>
-        <a class="small" href="/store/cart/">تعديل البيانات</a>
+        <a class="small" href="/store/cart/" id="coEditLink">تعديل البيانات</a>
       </div>
 
       <div class="paybox" id="payDigital" hidden>
@@ -141,6 +141,8 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   profit = Math.round(profit * 100) / 100;
   var editable = dig.length > 0;
+  var editLink = document.getElementById('coEditLink');
+  if(editLink && editable) editLink.style.display = 'none';
   if(editable){
     det.innerHTML =
       '<div class="field"><label for="coName">الاسم</label><input id="coName" autocomplete="name" required></div>' +
