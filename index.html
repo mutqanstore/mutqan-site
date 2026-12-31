@@ -544,15 +544,18 @@ footer a:hover{color:#fff}
           <label class="field"><span>الخدمة</span>
             <select name="service" id="serviceSelect" required>
               <option value="">اختار الخدمة</option>
-              <option value="مساعد واتساب للرد على عملاء المتجر">مساعد واتساب للرد على عملاء المتجر</option>
-              <option value="صفحة هبوط عربية">صفحة هبوط عربية</option>
-              <option value="موقع تعريفي">موقع تعريفي</option>
-              <option value="متجر إلكتروني">متجر إلكتروني</option>
-              <option value="منصة تعليمية">منصة تعليمية</option>
-              <option value="مونتاج فيديو قصير">مونتاج فيديو قصير</option>
-              <option value="عمل فيديوهات وإعلانات بالذكاء الصناعي">عمل فيديوهات وإعلانات بالذكاء الصناعي</option>
-              <option value="عرض تقديمي">عرض تقديمي</option>
-              <option value="تفريغ صوتي مع ملخص">تفريغ صوتي مع ملخص</option>
+              <option value="مساعد واتساب للرد على عملاء المتجر" data-price="49">مساعد واتساب للرد على عملاء المتجر — $49</option>
+              <option value="صفحة هبوط عربية" data-price="39">صفحة هبوط عربية — $39</option>
+              <option value="موقع تعريفي" data-price="79">موقع تعريفي — $79</option>
+              <option value="متجر إلكتروني" data-price="99">متجر إلكتروني — $99</option>
+              <option value="منصة تعليمية" data-price="149">منصة تعليمية — $149</option>
+              <option value="مونتاج فيديو قصير" data-price="19">مونتاج فيديو قصير — $19</option>
+              <option value="عمل فيديوهات وإعلانات بالذكاء الصناعي" data-price="79">عمل فيديوهات وإعلانات بالذكاء الصناعي — $79</option>
+              <option value="عرض تقديمي" data-price="19">عرض تقديمي — $19</option>
+              <option value="تفريغ صوتي مع ملخص" data-price="12">تفريغ صوتي مع ملخص — $12</option>
+              <option value="حزمة السيرة الذاتية بنظام ATS — لأي تخصص" data-price="11">حزمة السيرة الذاتية بنظام ATS — لأي تخصص — $11</option>
+              <option value="حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC" data-price="17">حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC — $17</option>
+              <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
             </select>
           </label>
           <label class="field"><span>محتاجه امتى؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></label>
@@ -615,9 +618,17 @@ document.querySelectorAll('.orderlink').forEach(function(b){
       var el=f.querySelector('[name="'+p[0]+'"]');
       if(!el) return;
       var val;
-      if(el.tagName==='SELECT'){ val=(el.options[el.selectedIndex]||{}).text||''; } else { val=el.value||''; }
+      var price='';
+      if(el.tagName==='SELECT'){
+        var opt=el.options[el.selectedIndex]||{};
+        val=el.value||'';
+        price=(opt.getAttribute&&opt.getAttribute('data-price'))||'';
+      } else { val=el.value||''; }
       val=val.trim();
-      if(val){ lines.push(p[1]+': '+val); data[p[0]]=val; }
+      if(val){
+        lines.push(p[1]+': '+val); data[p[0]]=val;
+        if(price){ lines.push('السعر: $'+price+' USD'); data['price']='$'+price+' USD'; }
+      }
     });
     // نسخة على الإيميل — fire and forget: لو فشلت، واتساب بيفتح عادي
     try{
