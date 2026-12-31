@@ -91,6 +91,14 @@ ul.inc li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;
 .buy:hover{background:var(--green2)}
 .buy-alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:8px}
 .buy-alt:hover{background:rgba(11,31,27,.07)}
+.planpick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.planopt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px;background:#fff;transition:border-color .12s,background .12s}
+.planopt input{accent-color:#13795B;width:18px;height:18px;margin:0;flex:0 0 auto}
+.planopt .pt{flex:1}
+.planopt .pp{font-weight:700;color:var(--green2);white-space:nowrap}
+.planopt .pp small{font-weight:400;color:var(--muted);font-size:11.5px}
+.planopt.on{border-color:#13795B;background:#F1F7F3}
+.planpick .planopt:hover{border-color:#9FC9BA}
 button.buy{font-family:inherit;border:0;cursor:pointer;width:100%}
 .cartlink{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:#EAF4F0;border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:9px 15px;white-space:nowrap;flex:0 0 auto}
 .cartlink svg{width:19px;height:19px}
@@ -235,19 +243,24 @@ footer a:hover{color:#fff}
         <article class="card">
           <div class="card-top">
             <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><path d="M7.5 9.5h3M13.5 9.5h3M7.5 12.5h3"/></svg></span>
-            <h3 style="flex:1;min-width:0;direction:ltr;text-align:right">AI Virtual Office &amp; AI Employees</h3>
+            <h3 style="flex:1;min-width:0;direction:ltr;text-align:right"><a href="store/p/ai-office/">AI Virtual Office &amp; AI Employees</a></h3>
           </div>
           <p class="ai-sub">مكتب افتراضي بالذكاء الاصطناعي وموظفين AI</p>
-          <div class="price"><span class="num" style="font-size:23px">حسب حجم الشغل</span></div>
-          <p class="delivery">بنحدد السعر بعد ما نعرف عدد الموظفين اللي محتاجهم</p>
+          <div class="price" data-plan-price="ai"><span class="num">$79</span><span class="cur">USD / شهر</span></div>
+          <p class="delivery">اشتراك شهري · السعر بيتحدد بعدد الموظفين اللي تختاره</p>
           <ul class="inc">
             <li>موظفين بالذكاء الاصطناعي، كل واحد ليه وظيفة: HR بيرد على أسئلة الموظفين، وخدمة عملاء، ومتابعة طلبات وردود واتساب.</li>
             <li>بيدرّبوا على معلومات شركتك، وبيردوا 24 ساعة.</li>
           </ul>
           <p class="rev">عرض سعر واضح قبل ما نبدأ</p>
-          <p class="excl">غير مشمول: رسوم واتساب أو اشتراكات المنصات الشهرية.</p>
-          <a class="buy" href="#order" data-service="AI Virtual Office &amp; AI Employees">اطلبها الآن</a>
-          <a class="buy" style="margin-top:8px" href="https://wa.me/962778839899" target="_blank" rel="noopener">اطلب عرض سعر</a>
+          <div class="planpick" data-plan-group="ai">
+            <label class="planopt"><input type="radio" name="aiplan" value="ai-3" checked><span class="pt">مكتب 3 موظفين AI</span><span class="pp">$79 <small>/ شهر</small></span></label>
+            <label class="planopt"><input type="radio" name="aiplan" value="ai-4"><span class="pt">مكتب 4 موظفين AI</span><span class="pp">$99 <small>/ شهر</small></span></label>
+            <label class="planopt"><input type="radio" name="aiplan" value="ai-5"><span class="pt">مكتب 5 موظفين AI</span><span class="pp">$119 <small>/ شهر</small></span></label>
+          </div>
+          <button class="buy" type="button" data-plan-add="ai" data-label="أضف إلى السلة">أضف إلى السلة</button>
+          <button class="buy buy-alt" type="button" data-plan-add="ai" data-go="cart" data-label="اطلبها الآن">اطلبها الآن</button>
+          <p class="excl" style="margin-top:12px">غير مشمول: رسوم واتساب أو اشتراكات المنصات الشهرية.</p>
         </article>
 
         <article class="card">
@@ -580,7 +593,6 @@ footer a:hover{color:#fff}
               <option value="حزمة السيرة الذاتية بنظام ATS — لأي تخصص" data-price="11">حزمة السيرة الذاتية بنظام ATS — لأي تخصص — $11</option>
               <option value="حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC" data-price="17">حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC — $17</option>
               <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
-              <option value="AI Virtual Office &amp; AI Employees">AI Virtual Office &amp; AI Employees — السعر حسب حجم الشغل</option>
             </select>
           </label>
           <label class="field"><span>محتاجه امتى؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></label>

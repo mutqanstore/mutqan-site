@@ -172,3 +172,11 @@ footer a{color:#CFE3DC}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#EFE7D8;color:#7A6A4E;margin-inline-start:6px}
 .sticky-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0;margin-top:18px}
 @media(max-width:620px){.sticky-bar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 0px)}}
+.planpick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.planopt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px;background:#fff;transition:border-color .12s,background .12s}
+.planopt input{accent-color:#13795B;width:18px;height:18px;margin:0;flex:0 0 auto}
+.planopt .pt{flex:1}
+.planopt .pp{font-weight:700;color:var(--green2);white-space:nowrap}
+.planopt .pp small{font-weight:400;color:var(--muted);font-size:11.5px}
+.planopt.on{border-color:#13795B;background:#F1F7F3}
+.planpick .planopt:hover{border-color:#9FC9BA}
