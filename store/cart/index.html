@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!name) msg.push('اكتب الاسم');
     if(hasPhys && addr.length < 8) msg.push('اكتب العنوان بالتفصيل');
     if(phone.replace(/[^0-9]/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
-    if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(mail)) msg.push('الإيميل مش صح');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) msg.push('الإيميل مش صح');
     if(msg.length){ err.hidden = false; err.textContent = msg.join(' · '); return; }
     err.hidden = true;
     M.saveDetails({name:name, addr:addr, phone:phone, mail:mail});
