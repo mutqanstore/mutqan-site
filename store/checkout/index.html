@@ -52,7 +52,7 @@
       <div class="paybox">
         <h3>الدفع عند الاستلام</h3>
         <p class="small" style="margin:0 0 12px">المندوب بيحصّل الفلوس كاش لما يوصلك الطلب. ابعت الطلب على واتساب وفيه كل تفاصيله، وبنأكد معاك العنوان والتوصيل والسعر قبل الشحن.</p>
-        <a class="btn-lg btn-green" id="waOrder" href="https://wa.me/962778839899" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+        <a class="btn-lg btn-green" id="waOrder" href="https://wa.me/962778839899" target="_blank" rel="noopener">تأكيد الطلب</a>
       </div>
 
       <div class="paybox off" style="margin-top:14px">
@@ -88,6 +88,16 @@ document.addEventListener('DOMContentLoaded', function(){
   });
   sum.textContent = M.money(s);
   var m = 'الدفع عند الاستلام';
+  var COST = {"10003":5,"10042":8,"10121":10,"10157":3.5,"10416":13,"10471":5.5,"10472":7.5,"10484":13,"10547":7,"10556":6,"10558":7.5,"10580":18,"10590":9,"10602":15,"10611":15,"10614":8,"10618":9,"10661":7.5,"10670":13,"10671":33,"10672":10.5,"10673":9,"10674":8,"10679":8,"10681":10.5,"10682":12,"10683":6.5,"10684":6,"10685":6.5,"10686":16,"10687":12,"10689":6.5,"10690":16,"10691":18,"10692":5};
+  var profit = 0, mailItems = [];
+  cart.forEach(function(it){
+    var cost = COST[it.id];
+    var lineProfit = (cost === undefined || cost === null) ? null : Math.round(((it.price||0) - cost) * (it.qty||1) * 100) / 100;
+    if(lineProfit !== null){ profit += lineProfit; }
+    mailItems.push(it.title + ' × ' + it.qty + ' = ' + M.money((it.price||0)*(it.qty||1)) + ' ' + (it.cur||'د.أ') +
+                   (lineProfit === null ? ' (المكسب: غير معروف)' : ' (المكسب: ' + M.money(lineProfit) + ' د.أ)'));
+  });
+  profit = Math.round(profit * 100) / 100;
   det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
                   '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div>' +
                   '<div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' +
@@ -97,6 +107,24 @@ document.addEventListener('DOMContentLoaded', function(){
              'طريقة الدفع: ' + m + '\n\n' +
              'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
   wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
+  // نسخة على الإيميل — فيها المكسب، وبتتبعت في نفس اللحظة (fire and forget)
+  wa.addEventListener('click', function(){
+    try{
+      var data = {
+        _subject: 'طلب جديد من سوق متقن',
+        'الاسم': d.name||'-',
+        'العنوان': d.addr||'-',
+        'الموبايل': d.phone||'-',
+        'الإيميل': d.mail||'-',
+        'طريقة الدفع': m,
+        'الأصناف': mailItems.join('
+'),
+        'الإجمالي': M.money(s) + ' د.أ',
+        'المكسب المتوقع': M.money(profit) + ' د.أ'
+      };
+      fetch('https://formspree.io/f/mdezjeyl', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
+    }catch(e){}
+  });
 });
 </script>
 <footer>
