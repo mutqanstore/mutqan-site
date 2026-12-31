@@ -126,6 +126,12 @@ footer .frow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justif
 footer a{color:#CFE3DC}
 footer a:hover{color:#fff}
 
+.mnav{display:none}
+@media(max-width:620px){
+  .mnav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:2px 0 14px;font-size:12.5px}
+  .mnav a{display:inline-block;padding:9px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#DCEBE4;text-decoration:none;line-height:1;white-space:nowrap}
+  .mnav a:hover,.mnav a:active{background:rgba(255,255,255,.12);color:#fff}
+}
 .float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;background:#1FAF54;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;box-shadow:0 14px 30px rgba(11,31,27,.32);font-size:15px;display:inline-flex;align-items:center;gap:9px;border:3px solid #E11D2E}
 .float svg{width:22px;height:22px;flex:0 0 auto}
 .float:hover{background:#189a49}
@@ -160,7 +166,7 @@ footer a:hover{color:#fff}
         <span class="tagline">خدمات تقنية وهندسية</span>
       </a>
       <nav>
-        <a href="store/">المتاجر</a>
+        <a href="store/">متجر متقن</a>
         <a href="#products">المنتجات</a>
         <a href="#services">الخدمات</a>
         <a href="#order">اطلب الآن</a>
@@ -170,6 +176,12 @@ footer a:hover{color:#fff}
         <a href="contact/">تواصل معنا</a>
       </nav>
     </div>
+    <nav class="mnav" aria-label="تنقل الصفحات">
+      <a href="./">الرئيسية</a>
+      <a href="store/">متجر متقن</a>
+      <a href="about/">من نحن</a>
+      <a href="contact/">تواصل معنا</a>
+    </nav>
 
     <h1>موقعك ومتجرك شغالين <em>24 ساعة بدالك</em><br>
       كل رسالة وكل عميل بيلاقي <em>رد في ثواني</em></h1>

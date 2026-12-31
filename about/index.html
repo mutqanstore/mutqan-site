@@ -55,6 +55,12 @@ h2{font-size:23px;margin:0 0 10px}
 .cta p{color:var(--muted);font-size:14px;margin:0 auto 16px;max-width:36em}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:12px;padding:12px 22px;font-weight:600;font-size:15px;box-shadow:0 12px 26px rgba(19,121,91,.28)}
 .btn:hover{background:var(--green2)}
+.mnav{display:none}
+@media(max-width:620px){
+  .mnav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:2px 0 14px;font-size:12.5px}
+  .mnav a{display:inline-block;padding:9px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#DCEBE4;text-decoration:none;line-height:1;white-space:nowrap}
+  .mnav a:hover,.mnav a:active{background:rgba(255,255,255,.12);color:#fff}
+}
 .float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;background:#1FAF54;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;box-shadow:0 14px 30px rgba(11,31,27,.32);font-size:15px;display:inline-flex;align-items:center;gap:9px;border:3px solid #E11D2E}
 .float svg{width:22px;height:22px;flex:0 0 auto}
 .float:hover{background:#189a49}
@@ -72,11 +78,17 @@ footer a{color:#CFE3DC}
       <a class="brand" href="../" aria-label="متقن — الصفحة الرئيسية"><img class="logo" src="../logo-full-cream.png" alt="متقن — MUTQAN" width="91" height="44"></a>
       <nav>
         <a href="../">الرئيسية</a>
-        <a href="../store/">المتجر</a>
+        <a href="../store/">متجر متقن</a>
         <a href="../#products">خدماتنا الرقمية</a>
         <a href="../contact/">تواصل معنا</a>
         </nav>
     </div>
+    <nav class="mnav" aria-label="تنقل الصفحات">
+      <a href="../">الرئيسية</a>
+      <a href="../store/">متجر متقن</a>
+      <a href="../about/">من نحن</a>
+      <a href="../contact/">تواصل معنا</a>
+    </nav>
     <h1>من نحن</h1>
     <p>متقن تقدّم خدمات تقنية وهندسية للمشاريع الصغيرة في مصر والسعودية والخليج.</p>
   </div>
