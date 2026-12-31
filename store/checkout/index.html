@@ -60,6 +60,7 @@
           <input type="hidden" name="currency_code" value="USD">
           <input type="hidden" name="no_shipping" value="1">
           <input type="hidden" name="no_note" value="1">
+          <input type="hidden" name="custom" id="ppCustom" value="">
           <input type="hidden" name="return" value="https://mutqan.top/store/thanks/">
           <input type="hidden" name="cancel_return" value="https://mutqan.top/store/checkout/">
           <button class="btn-lg btn-green" type="submit" id="ppBtn" style="width:100%">الدفع عن طريق باي بال</button>
@@ -135,18 +136,59 @@ document.addEventListener('DOMContentLoaded', function(){
                    (lp === null ? ' (المكسب: غير معروف)' : ' (المكسب: ' + M.money(lp) + ' د.أ)'));
   });
   profit = Math.round(profit * 100) / 100;
-  det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
-                  (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '') +
-                  '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>';
+  var editable = dig.length > 0;
+  if(editable){
+    det.innerHTML =
+      '<div class="field"><label for="coName">الاسم</label><input id="coName" autocomplete="name" required></div>' +
+      (physTotal ? '<div class="field"><label for="coAddr">العنوان</label><textarea id="coAddr" autocomplete="street-address"></textarea></div>' : '') +
+      '<div class="field"><label for="coMail">الإيميل</label><input id="coMail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required></div>' +
+      '<div class="field"><label for="coPhone">رقم الموبايل</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+962 7X XXX XXXX" required></div>' +
+      '<p class="err" id="coErr" hidden></p>';
+    var fN = document.getElementById('coName'), fM = document.getElementById('coMail'),
+        fP = document.getElementById('coPhone'), fA = document.getElementById('coAddr');
+    if(fN && d.name) fN.value = d.name;
+    if(fM && d.mail) fM.value = d.mail;
+    if(fP && d.phone) fP.value = d.phone;
+    if(fA && d.addr) fA.value = d.addr;
+    [fN,fM,fP,fA].forEach(function(el){ if(el) el.addEventListener('input', function(){
+      M.saveDetails(nowD());
+    }); });
+  } else {
+    det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
+                    (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '') +
+                    '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>';
+  }
+
+  function nowD(){
+    var g = function(id){ var el = document.getElementById(id); return el ? (el.value||'').trim() : ''; };
+    if(editable){
+      return {name: g('coName'), mail: g('coMail'), phone: g('coPhone'), addr: g('coAddr')};
+    }
+    return {name: d.name||'', mail: d.mail||'', phone: d.phone||'', addr: d.addr||''};
+  }
+  function checkDetails(){
+    var v = nowD(), err = document.getElementById('coErr'), msg = [];
+    if(!v.name) msg.push('اكتب الاسم');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)) msg.push('الإيميل مش صح');
+    if(v.phone.replace(/[^0-9]/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
+    if(msg.length){
+      if(err){ err.hidden = false; err.textContent = msg.join(' · '); }
+      return false;
+    }
+    if(err) err.hidden = true;
+    M.saveDetails(v);
+    return true;
+  }
 
   function notify(method){
     try{
+      var v = nowD();
       var data = {
         _subject: 'طلب جديد من سوق متقن',
-        'الاسم': d.name||'-',
-        'العنوان': d.addr||'-',
-        'الموبايل': d.phone||'-',
-        'الإيميل': d.mail||'-',
+        'الاسم': v.name||'-',
+        'العنوان': v.addr||'-',
+        'الموبايل': v.phone||'-',
+        'الإيميل': v.mail||'-',
         'طريقة الدفع': method,
         'الأصناف': lines.join('\n'),
         'المنتجات المشحونة': mailItems.length ? mailItems.join('\n') : '-',
@@ -196,9 +238,20 @@ document.addEventListener('DOMContentLoaded', function(){
     payhipWrap.innerHTML = ph;
     payhipWrap.addEventListener('click', function(e){
       var a = e.target.closest('a[data-ph], #phBtn'); if(!a) return;
+      if(!checkDetails()){ e.preventDefault(); return; }
+      var href = a.getAttribute('href') || '';
+      if(href.indexOf('email=') === -1){
+        var em = nowD().mail;
+        if(em){ a.setAttribute('href', href + '&email=' + encodeURIComponent(em)); }
+      }
       notify('كارت بنكي/ائتماني عبر بيهيب');
     });
-    ppForm.addEventListener('submit', function(){ notify('باي بال'); });
+    ppForm.addEventListener('submit', function(e){
+      if(!checkDetails()){ e.preventDefault(); return; }
+      var v = nowD(), c = document.getElementById('ppCustom');
+      if(c) c.value = ('اسم: ' + v.name + ' | موبايل: ' + v.phone + ' | إيميل: ' + v.mail).slice(0, 250);
+      notify('باي بال');
+    });
   }
 
   // ---- physical: cash on delivery ----
