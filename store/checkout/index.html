@@ -50,8 +50,8 @@
       </div>
 
       <div class="paybox" id="payDigital" hidden>
-        <h3>طرق الدفع</h3>
-        <p class="small" style="margin:0 0 12px" id="digNote">المنتجات الرقمية بتتسلم أونلاين. اختار طريقة الدفع:</p>
+        <h3 style="margin:0 0 14px">طرق الدفع</h3>
+        <p class="small" style="margin:0 0 12px" id="digNote" hidden></p>
         <form id="ppForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
           <input type="hidden" name="cmd" value="_xclick">
           <input type="hidden" name="business" value="leeda1985727@gmail.com">
@@ -240,7 +240,7 @@ document.addEventListener('DOMContentLoaded', function(){
     } else {
       digNote.textContent = 'باي بال بيدفع كل الأصناف الرقمية مرة واحدة، والكارت بيفتح سلة بيهيب بكل الأصناف مرة واحدة:';
       ph = '<a class="paybtn" id="phBtn" href="' + payhipCartUrl(dig) + '" target="_blank" rel="noopener" style="margin-top:10px">' + CARD_ICON + '<span>الدفع بكارت بنك أو كارت ائتماني</span></a>';
-      ph += '<p class="small" style="margin:10px 0 0">الزرار بيفتح سلة بيهيب وفيها كل الأصناف الرقمية اللي فوق، وتكمّل الدفع هناك مرة واحدة.</p>';
+
     }
     payhipWrap.innerHTML = ph;
     payhipWrap.addEventListener('click', function(e){
