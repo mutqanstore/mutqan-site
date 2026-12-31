@@ -49,22 +49,9 @@
         <a class="small" href="/store/cart/">تعديل البيانات</a>
       </div>
 
-      <div class="note" style="margin-top:18px">
-        <b>الدفع:</b> الدفع عند الاستلام متاح دلوقتي — المندوب بيحصّل الفلوس كاش لما يوصلك الطلب.
-        الطلب بيتبعت على واتساب، وبنأكد معاك العنوان والتوصيل والسعر قبل الشحن.
-      </div>
-
       <div class="paybox">
-        <h3>طريقة الدفع</h3>
-        <label class="payopt on" id="payCodBox">
-          <input type="radio" name="pay" value="cod" id="payCod" checked>
-          <span><b>الدفع عند الاستلام</b><i>المندوب بيحصّل الفلوس كاش لما يوصلك الطلب.</i></span>
-        </label>
-        <label class="payopt off">
-          <input type="radio" name="pay" value="card" id="payCard" disabled>
-          <span><b>الدفع بالكارت</b><i>قيد التفعيل — لسه محتاجين مزوّد دفع (Payhip أو PayPal أو بوابة بنكية).</i></span>
-        </label>
-        <p class="small" style="margin:2px 0 12px">ابعت الطلب على واتساب وفيه كل تفاصيله وطريقة الدفع، وبنرد عليك بتأكيد التوصيل.</p>
+        <h3>الدفع عند الاستلام</h3>
+        <p class="small" style="margin:0 0 12px">المندوب بيحصّل الفلوس كاش لما يوصلك الطلب. ابعت الطلب على واتساب وفيه كل تفاصيله، وبنأكد معاك العنوان والتوصيل والسعر قبل الشحن.</p>
         <a class="btn-lg btn-green" id="waOrder" href="https://wa.me/962778839899" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
       </div>
     </div>
@@ -93,28 +80,16 @@ document.addEventListener('DOMContentLoaded', function(){
     lines.push('- ' + it.title + ' × ' + it.qty + ' = ' + M.money((it.price||0)*(it.qty||1)) + ' ' + (it.cur||'د.أ'));
   });
   sum.textContent = M.money(s);
-  function methodName(){
-    var el = document.querySelector('input[name="pay"]:checked');
-    return (el && el.value === 'card') ? 'الدفع بالكارت' : 'الدفع عند الاستلام';
-  }
-  function render(){
-    var m = methodName();
-    det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
-                    '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div>' +
-                    '<div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' +
-                    '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>' +
-                    '<div><b>طريقة الدفع:</b> ' + m + '</div>';
-    var text = 'طلب من سوق متقن:\n' + lines.join('\n') + '\n\nالإجمالي: ' + M.money(s) + ' د.أ\n' +
-               'طريقة الدفع: ' + m + '\n\n' +
-               'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
-    wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
-    var cod = document.getElementById('payCodBox');
-    if(cod){ cod.classList.toggle('on', m === 'الدفع عند الاستلام'); }
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="pay"]'), function(r){
-    r.addEventListener('change', render);
-  });
-  render();
+  var m = 'الدفع عند الاستلام';
+  det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
+                  '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div>' +
+                  '<div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' +
+                  '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>' +
+                  '<div><b>طريقة الدفع:</b> ' + m + '</div>';
+  var text = 'طلب من سوق متقن:\n' + lines.join('\n') + '\n\nالإجمالي: ' + M.money(s) + ' د.أ\n' +
+             'طريقة الدفع: ' + m + '\n\n' +
+             'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
+  wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
 });
 </script>
 <footer>
