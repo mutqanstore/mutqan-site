@@ -84,9 +84,7 @@ footer a{color:#CFE3DC}
 
 /* ---- catalogue additions ---- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:transparent}
-.brand{align-items:flex-start;height:76px}
-.brand .robot{height:120px;width:auto;display:block;flex:0 0 auto}
-@media(max-width:620px){.top{padding-top:32px;padding-bottom:48px}.brand{height:70px}.brand .robot{height:112px}}
+@media(max-width:620px){.top{padding-top:32px;padding-bottom:8px}}
 .cartlink{display:inline-flex;align-items:center;gap:10px;font-size:15.5px;font-weight:600;color:#EAF4F0;border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:11px 18px;white-space:nowrap;flex:0 0 auto}
 .cartlink svg{width:22px;height:22px}
 .cartlink:hover{background:rgba(255,255,255,.12)}

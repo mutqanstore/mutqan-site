@@ -29,13 +29,12 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--sand);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
-.brand{display:flex;align-items:flex-start;gap:10px;height:76px;font-weight:700;font-size:20px;color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:inherit;text-decoration:none}
 .brand .logo{height:76px;width:auto;display:block;flex:0 0 auto}
-.brand .robot{height:120px;width:auto;display:block;flex:0 0 auto}
-@media(max-width:620px){.brand{height:70px}.brand .logo{height:70px}.brand .robot{height:112px}}
+@media(max-width:620px){.brand .logo{height:70px}}
 header.hero{background:linear-gradient(180deg,#0B1F1B 0%,#123128 100%);color:#EAF4F0;padding:0 0 40px}
 header.hero .row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 0}
-@media(max-width:620px){header.hero .row{padding-top:32px;padding-bottom:48px}}
+@media(max-width:620px){header.hero .row{padding-top:32px;padding-bottom:10px}}
 header.hero nav{display:flex;gap:16px;font-size:13.5px;color:#B9D1CA;flex-wrap:wrap}
 header.hero nav a:hover{color:#fff}
 header.hero h1{font-size:29px;line-height:1.4;margin:14px 0 10px}
@@ -79,7 +78,7 @@ footer a{color:#CFE3DC}
 <header class="hero">
   <div class="wrap">
     <div class="row">
-      <a class="brand" href="../" aria-label="متقن — الصفحة الرئيسية"><img class="robot" src="../logo-robot.png" alt="" aria-hidden="true" width="234" height="437"><img class="logo" src="../logo-word.png" alt="متقن — MUTQAN" width="598" height="437"></a>
+      <a class="brand" href="../" aria-label="متقن — الصفحة الرئيسية"><img class="logo" src="../logo-full-cream.png" alt="متقن — MUTQAN" width="157" height="76"></a>
       <nav>
         <a href="../">الرئيسية</a>
         <a href="../store/">متجر متقن</a>
