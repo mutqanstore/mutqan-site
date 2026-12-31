@@ -34,7 +34,7 @@ self.addEventListener('fetch', function (event) {
   if (isHTML) {
     // شبكة أولاً: أي تحديث في الموقع بيظهر على طول، والكاش للطوارئ بس
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(function (res) {
           var copy = res.clone();
           caches.open(VERSION).then(function (c) { c.put(req, copy); });
