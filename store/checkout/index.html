@@ -166,35 +166,31 @@ document.addEventListener('DOMContentLoaded', function(){
     det.innerHTML =
       '<div class="field"><label for="coName">الاسم</label><input id="coName" autocomplete="name" required></div>' +
       (physTotal ? '<div class="field"><label for="coAddr">العنوان</label><textarea id="coAddr" autocomplete="street-address"></textarea></div>' : '') +
-      '<div class="field"><label for="coMail">الإيميل</label><input id="coMail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com" required></div>' +
       '<div class="field"><label for="coPhone">رقم الموبايل</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+962 7X XXX XXXX" required></div>' +
       '<p class="err" id="coErr" hidden></p>';
-    var fN = document.getElementById('coName'), fM = document.getElementById('coMail'),
+    var fN = document.getElementById('coName'),
         fP = document.getElementById('coPhone'), fA = document.getElementById('coAddr');
     if(fN && d.name) fN.value = d.name;
-    if(fM && d.mail) fM.value = d.mail;
     if(fP && d.phone) fP.value = d.phone;
     if(fA && d.addr) fA.value = d.addr;
-    [fN,fM,fP,fA].forEach(function(el){ if(el) el.addEventListener('input', function(){
+    [fN,fP,fA].forEach(function(el){ if(el) el.addEventListener('input', function(){
       M.saveDetails(nowD());
     }); });
   } else {
     det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
-                    (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '') +
-                    '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>';
+                    (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '');
   }
 
   function nowD(){
     var g = function(id){ var el = document.getElementById(id); return el ? (el.value||'').trim() : ''; };
     if(editable){
-      return {name: g('coName'), mail: g('coMail'), phone: g('coPhone'), addr: g('coAddr')};
+      return {name: g('coName'), phone: g('coPhone'), addr: g('coAddr')};
     }
-    return {name: d.name||'', mail: d.mail||'', phone: d.phone||'', addr: d.addr||''};
+    return {name: d.name||'', phone: d.phone||'', addr: d.addr||''};
   }
   function checkDetails(){
     var v = nowD(), err = document.getElementById('coErr'), msg = [];
     if(!v.name) msg.push('اكتب الاسم');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)) msg.push('الإيميل مش صح');
     if(v.phone.replace(/[^0-9]/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
     if(msg.length){
       if(err){ err.hidden = false; err.textContent = msg.join(' · '); }
@@ -213,7 +209,6 @@ document.addEventListener('DOMContentLoaded', function(){
         'الاسم': v.name||'-',
         'العنوان': v.addr||'-',
         'الموبايل': v.phone||'-',
-        'الإيميل': v.mail||'-',
         'طريقة الدفع': method,
         'الأصناف': lines.join('\n'),
         'المنتجات المشحونة': mailItems.length ? mailItems.join('\n') : '-',
@@ -260,17 +255,12 @@ document.addEventListener('DOMContentLoaded', function(){
     payhipWrap.addEventListener('click', function(e){
       var a = e.target.closest('a[data-ph], #phBtn'); if(!a) return;
       if(!checkDetails()){ e.preventDefault(); return; }
-      var href = a.getAttribute('href') || '';
-      if(href.indexOf('email=') === -1){
-        var em = nowD().mail;
-        if(em){ a.setAttribute('href', href + '&email=' + encodeURIComponent(em)); }
-      }
       notify('كارت بنكي/ائتماني عبر بيهيب');
     });
     ppForm.addEventListener('submit', function(e){
       if(!checkDetails()){ e.preventDefault(); return; }
       var v = nowD(), c = document.getElementById('ppCustom');
-      if(c) c.value = ('اسم: ' + v.name + ' | موبايل: ' + v.phone + ' | إيميل: ' + v.mail).slice(0, 250);
+      if(c) c.value = ('اسم: ' + v.name + ' | موبايل: ' + v.phone).slice(0, 250);
       notify('باي بال');
     });
   }
@@ -281,7 +271,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var m = 'الدفع عند الاستلام';
     var text = 'طلب من سوق متقن:\n' + mailItems.join('\n') + '\n\nالإجمالي: ' + M.money(physTotal) + ' د.أ\n' +
                'طريقة الدفع: ' + m + '\n\n' +
-               'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
+               'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-');
     wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
     wa.addEventListener('click', function(){ notify('الدفع عند الاستلام'); });
     payCardSoon.hidden = false;
