@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(sums['USD']) rows += '<div class="total" style="margin-top:8px"><span>إجمالي المنتجات الرقمية</span><span><span class="num">$'+M.money(sums['USD'])+'</span> USD</span></div>';
     totals.innerHTML = rows;
     if(addrWrap) addrWrap.style.display = hasPhys ? '' : 'none';
-    if(phoneWrap) phoneWrap.style.display = hasPhys ? '' : 'none';
+    if(phoneWrap) phoneWrap.style.display = '';
   }
   list.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var msg = [];
     if(!name) msg.push('اكتب الاسم');
     if(hasPhys && addr.length < 8) msg.push('اكتب العنوان بالتفصيل');
-    if(hasPhys && phone.replace(/\\D/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
+    if(phone.replace(/[^0-9]/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
     if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(mail)) msg.push('الإيميل مش صح');
     if(msg.length){ err.hidden = false; err.textContent = msg.join(' · '); return; }
     err.hidden = true;
