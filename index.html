@@ -89,6 +89,14 @@ ul.inc li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;
 .excl{font-size:12.5px;color:#5B5344;background:#FDF7F4;border:1.5px solid #E11D2E;border-radius:10px;padding:10px 12px;margin:0 0 16px}
 .buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;font-weight:600;font-size:15px;transition:background .15s}
 .buy:hover{background:var(--green2)}
+.buy-alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:8px}
+.buy-alt:hover{background:rgba(11,31,27,.07)}
+button.buy{font-family:inherit;border:0;cursor:pointer;width:100%}
+.cartlink{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:#EAF4F0;border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:9px 15px;white-space:nowrap;flex:0 0 auto}
+.cartlink svg{width:19px;height:19px}
+.cartlink:hover{background:rgba(255,255,255,.12)}
+.cartlink .badge{display:inline-block;min-width:24px;text-align:center;background:#1FAF54;color:#06281a;font-weight:700;font-size:14px;border-radius:999px;padding:1px 7px;line-height:1.55}
+@media(max-width:620px){.cartlink{font-size:16.5px;padding:12px 17px}.cartlink svg{width:23px;height:23px}}
 
 .steps{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
@@ -176,6 +184,9 @@ footer a:hover{color:#fff}
         <a href="about/">من نحن</a>
         <a href="contact/">تواصل معنا</a>
       </nav>
+      <a class="cartlink" href="store/cart/" aria-label="سلة الشراء">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.6 12.2h11.4l2.1-8.6H6.2"/></svg>
+        <span>السلة</span><b id="cartCount" class="badge">0</b></a>
     </div>
     <nav class="mnav" aria-label="تنقل الصفحات">
       <a href="./">الرئيسية</a>
@@ -253,6 +264,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: رسوم واتساب أو اشتراكات المنصات الشهرية.</p>
           <a class="buy" href="/store/checkout/?add=d-ec1uw">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-ec1uw" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="مساعد واتساب للرد على عملاء المتجر">اطلبها بالتفصيل</button>
         </article>
@@ -288,6 +300,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: كتابة المحتوى من الصفر، والدومين، والإعلانات.</p>
           <a class="buy" href="/store/checkout/?add=d-qjc4q">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-qjc4q" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="صفحة هبوط عربية">اطلبها بالتفصيل</button>
         </article>
@@ -307,6 +320,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: الاستضافة والدومين، أو نظام حجز مواعيد.</p>
           <a class="buy" href="/store/checkout/?add=d-03zqp">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-03zqp" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="موقع تعريفي">اطلبها بالتفصيل</button>
         </article>
@@ -326,6 +340,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: بوابة دفع إلكتروني ورسومها، وإدارة مخزون متقدمة.</p>
           <a class="buy" href="/store/checkout/?add=d-souc9">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-souc9" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="متجر إلكتروني">اطلبها بالتفصيل</button>
         </article>
@@ -345,6 +360,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: استضافة الفيديو المدفوعة (نستخدم يوتيوب غير المدرج)، وبوابة دفع.</p>
           <a class="buy" href="/store/checkout/?add=d-0rfwk">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-0rfwk" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="منصة تعليمية">اطلبها بالتفصيل</button>
         </article>
@@ -364,6 +380,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: التصوير، ومكتبة موسيقى.</p>
           <a class="buy" href="/store/checkout/?add=d-cfkez">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-cfkez" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="مونتاج فيديو قصير">اطلبها بالتفصيل</button>
         </article>
@@ -382,6 +399,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: التصوير الحقيقي، ومكتبة موسيقى.</p>
           <a class="buy" href="/store/checkout/?add=d-rmb4w">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-rmb4w" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="عمل فيديوهات وإعلانات بالذكاء الصناعي">اطلبها بالتفصيل</button>
         </article>
@@ -402,6 +420,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: كتابة المحتوى من الصفر، أو تصميم شعار.</p>
           <a class="buy" href="/store/checkout/?add=d-ulekq">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-ulekq" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="عرض تقديمي">اطلبها بالتفصيل</button>
         </article>
@@ -421,6 +440,7 @@ footer a:hover{color:#fff}
           <p class="rev">تعديلان مجانيان خلال 7 أيام من التسليم</p>
           <p class="excl">غير مشمول: الترجمة، أو تفريغ أكثر من ملف واحد.</p>
           <a class="buy" href="/store/checkout/?add=d-anixe">اطلبها الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-anixe" data-go="cart">أضف إلى السلة</a>
         
           <button class="orderlink" type="button" data-service="تفريغ صوتي مع ملخص">اطلبها بالتفصيل</button>
         </article>
@@ -452,6 +472,7 @@ footer a:hover{color:#fff}
             <div class="price"><span class="num">$11</span><span class="cur">USD · تحميل فوري</span></div>
             <p class="delivery">الدفع مرة واحدة، والملفات تتحمّل بعد الدفع مباشرة.</p>
             <a class="buy" href="/store/checkout/?add=d-mnwng">اشترِ الحزمة الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-mnwng" data-go="cart">أضف إلى السلة</a>
           </div>
         </div>
       </article>
@@ -473,6 +494,7 @@ footer a:hover{color:#fff}
             <div class="price"><span class="num">$17</span><span class="cur">USD · تحميل فوري</span></div>
             <p class="delivery">الدفع مرة واحدة، والملفات تتحمّل بعد الدفع مباشرة.</p>
             <a class="buy" href="/store/checkout/?add=d-1puym">اشترِ الحزمة الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-1puym" data-go="cart">أضف إلى السلة</a>
           </div>
         </div>
       </article>
@@ -494,6 +516,7 @@ footer a:hover{color:#fff}
             <div class="price"><span class="num">$11</span><span class="cur">USD · تحميل فوري</span></div>
             <p class="delivery">الدفع مرة واحدة، والملفات تتحمّل بعد الدفع مباشرة.</p>
             <a class="buy" href="/store/checkout/?add=d-i2h6e">اشترِ الحزمة الآن</a>
+          <a class="buy buy-alt" href="/store/cart/" data-add="d-i2h6e" data-go="cart">أضف إلى السلة</a>
           </div>
         </div>
       </article>
@@ -670,5 +693,6 @@ document.querySelectorAll('.orderlink').forEach(function(b){
   window.addEventListener('appinstalled', function(){ bar.hidden=true; });
 })();
 </script>
+<script src="/store/shop.js"></script>
 </body>
 </html>

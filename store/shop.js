@@ -1,5 +1,6 @@
 (function(){
   var KEY='mutqan_cart_v1', DKEY='mutqan_details_v1';
+  var CAT = {"d-ec1uw":{"t":"مساعد واتساب للرد على عملاء المتجر","p":49,"img":"/store/img/d-ec1uw.jpg","ph":"https://payhip.com/b/EC1Uw","d":"مساعد يرد تلقائياً على أسئلة العملاء: الأسعار، التوفر، ومواعيد التوصيل. يجاوب من بيانات متجرك، ويحوّل لك المحادثة لما تحتاج تدخّل منك.","c":"EC1Uw"},"d-qjc4q":{"t":"صفحة هبوط عربية","p":39,"img":"/store/img/d-qjc4q.jpg","ph":"https://payhip.com/b/qjc4Q","d":"صفحة واحدة سريعة تفتح على الجوال في ثانية، عربية واتجاهها صحيح. عنوان يشرح عرضك، وأسعار، وزر طلب وزر واتساب واضح.","c":"qjc4Q"},"d-03zqp":{"t":"موقع تعريفي","p":79,"img":"/store/img/d-03zqp.jpg","ph":"https://payhip.com/b/03zqp","d":"حتى 5 صفحات: الرئيسية، من نحن، الخدمات، أعمالنا، تواصل. تصميم متجاوب وخفيف، ونموذج تواصل وروابط السوشيال والخريطة.","c":"03zqp"},"d-souc9":{"t":"متجر إلكتروني","p":99,"img":"/store/img/d-souc9.jpg","ph":"https://payhip.com/b/sOUc9","d":"متجر حتى 20 منتج، بسلة وطلب عبر واتساب أو الدفع عند الاستلام، وصفحة لكل منتج بصور ووصف وسعر، ولوحة إدارة بسيطة.","c":"sOUc9"},"d-0rfwk":{"t":"منصة تعليمية","p":149,"img":"/store/img/d-0rfwk.jpg","ph":"https://payhip.com/b/0rfWk","d":"صفحة كورسات مع تسجيل دخول للطلاب، ودروس فيديو وملفات PDF، ومتابعة تقدّم الطالب، ولوحة تضيف منها الكورسات بنفسك.","c":"0rfWk"},"d-cfkez":{"t":"مونتاج فيديو قصير","p":19,"img":"/store/img/d-cfkez.jpg","ph":"https://payhip.com/b/CfkEz","d":"مونتاج حتى 60 ثانية: قص، ترتيب، ونصوص عربية واضحة. تصحيح ألوان خفيف وتحسين للصوت. بدون موسيقى، أو بمقطع توفّره أنت.","c":"CfkEz"},"d-rmb4w":{"t":"عمل فيديوهات وإعلانات بالذكاء الصناعي","p":79,"img":"/store/img/d-rmb4w.jpg","ph":"https://payhip.com/b/rmB4W","d":"فيديو ترويجي قصير كامل: سكربت، وصوت عربي، ومشاهد متوافقة مع التعليق. نسخة أفقية ونسخة رأسية جاهزة للشورتس والريلز.","c":"rmB4W"},"d-ulekq":{"t":"عرض تقديمي","p":19,"img":"/store/img/d-ulekq.jpg","ph":"https://payhip.com/b/ULEKQ","d":"حتى 12 شريحة بتصميم عربي متّسق، ورسوم وأشكال توضّح فكرتك وأرقامك، وملف PowerPoint وPDF جاهز للإرسال.","c":"ULEKQ"},"d-anixe":{"t":"تفريغ صوتي مع ملخص","p":12,"img":"/store/img/d-anixe.jpg","ph":"https://payhip.com/b/AniXE","d":"تفريغ حتى 30 دقيقة صوت بدقة عالية، وملخص منظّم بالنقاط في أول صفحة، وملف Word وPDF جاهز للمشاركة.","c":"AniXE"},"d-mnwng":{"t":"حزمة السيرة الذاتية بنظام ATS — لأي تخصص","p":11,"img":"/store/img/d-mnwng.jpg","ph":"https://payhip.com/b/MnWNg","d":"حزمة قوالب سيرة ذاتية مكتوبة بنظام ATS، تملأها بنفسك وتحمّلها فوراً بعد الدفع.","c":"MnWNg"},"d-1puym":{"t":"حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC","p":17,"img":"/store/img/d-1puym.jpg","ph":"https://payhip.com/b/1puYm","d":"125 سؤال وجواب و15 سيناريو عطل لمهندسي صيانة أبراج الاتصالات وNOC — ملفات PDF وWord للتحميل الفوري.","c":"1puYm"},"d-i2h6e":{"t":"حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة","p":11,"img":"/store/img/d-i2h6e.jpg","ph":"https://payhip.com/b/I2H6e","d":"ست تصاميم سيرة ذاتية جاهزة لمهندس الاتصالات بصيغة خليجية، تحميل فوري بعد الدفع.","c":"I2H6e"}};
   function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
   function writeCart(c){ try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){} sync(); }
   function readDetails(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'{}'); }catch(e){ return {}; } }
@@ -25,6 +26,13 @@
         item.cur   = meta.getAttribute('data-cur')||'د.أ';
         item.dig   = meta.getAttribute('data-dig')==='1';
         item.payhip= meta.getAttribute('data-payhip')||'';
+      } else if(CAT[id]){
+        item.title = CAT[id].t;
+        item.price = CAT[id].p;
+        item.img   = CAT[id].img;
+        item.cur   = 'USD';
+        item.dig   = true;
+        item.payhip= CAT[id].ph;
       }
       c.push(item);
     }
@@ -45,24 +53,27 @@
     setTimeout(function(){ b.textContent = old; b.disabled = false; }, 1100);
   });
 
-  // product page qty stepper
+  // product page qty stepper + add / buy buttons
   var q = document.getElementById('qty');
+  function qtyVal(){ return Math.max(1, parseInt((q && q.value) || '1', 10) || 1); }
   if(q){
     var dec = document.getElementById('qdec'), inc = document.getElementById('qinc');
     if(dec) dec.addEventListener('click', function(){ q.value = Math.max(1, (parseInt(q.value||'1',10)||1) - 1); });
     if(inc) inc.addEventListener('click', function(){ q.value = Math.min(99, (parseInt(q.value||'1',10)||1) + 1); });
-    var addBtn = document.getElementById('addBtn');
-    if(addBtn) addBtn.addEventListener('click', function(){
-      add(addBtn.getAttribute('data-id'), Math.max(1, parseInt(q.value||'1',10)||1));
-      addBtn.textContent = 'اتضاف للسلة ✓';
-      setTimeout(function(){ addBtn.textContent = 'أضف للسلة'; }, 1400);
-    });
-    var buyBtn = document.getElementById('buyBtn');
-    if(buyBtn) buyBtn.addEventListener('click', function(){
-      add(buyBtn.getAttribute('data-id'), Math.max(1, parseInt(q.value||'1',10)||1));
-      location.href = '/store/cart/';
-    });
   }
+  var addBtn = document.getElementById('addBtn');
+  if(addBtn) addBtn.addEventListener('click', function(){
+    var lbl = addBtn.getAttribute('data-label') || addBtn.textContent;
+    add(addBtn.getAttribute('data-id'), qtyVal());
+    if(addBtn.getAttribute('data-go')==='cart'){ location.href = '/store/cart/'; return; }
+    addBtn.textContent = 'اتضاف للسلة ✓';
+    setTimeout(function(){ addBtn.textContent = lbl; }, 1400);
+  });
+  var buyBtn = document.getElementById('buyBtn');
+  if(buyBtn) buyBtn.addEventListener('click', function(){
+    add(buyBtn.getAttribute('data-id'), qtyVal());
+    location.href = '/store/cart/';
+  });
 
   document.addEventListener('DOMContentLoaded', sync);
   sync();
