@@ -46,7 +46,7 @@
     if(!b) return;
     e.preventDefault();
     add(b.getAttribute('data-add'), 1);
-    if(b.getAttribute('data-go')==='cart'){ location.href='/store/cart/'; return; }
+    if(b.getAttribute('data-go')==='cart'){ location.href='/store/checkout/'; return; }
     var old = b.textContent;
     b.textContent = 'اتضاف ✓';
     b.disabled = true;
@@ -83,7 +83,7 @@
     var id = planPick(b.getAttribute('data-plan-add'));
     if(!id) return;
     add(id, 1);
-    if(b.getAttribute('data-go')==='cart'){ location.href = '/store/cart/'; return; }
+    if(b.getAttribute('data-go')==='cart'){ location.href = '/store/checkout/'; return; }
     var lbl = b.getAttribute('data-label') || b.textContent;
     b.textContent = 'اتضاف للسلة ✓';
     b.disabled = true;
@@ -102,14 +102,14 @@
   if(addBtn) addBtn.addEventListener('click', function(){
     var lbl = addBtn.getAttribute('data-label') || addBtn.textContent;
     add(addBtn.getAttribute('data-id'), qtyVal());
-    if(addBtn.getAttribute('data-go')==='cart'){ location.href = '/store/cart/'; return; }
+    if(addBtn.getAttribute('data-go')==='cart'){ location.href = '/store/checkout/'; return; }
     addBtn.textContent = 'اتضاف للسلة ✓';
     setTimeout(function(){ addBtn.textContent = lbl; }, 1400);
   });
   var buyBtn = document.getElementById('buyBtn');
   if(buyBtn) buyBtn.addEventListener('click', function(){
     add(buyBtn.getAttribute('data-id'), qtyVal());
-    location.href = '/store/cart/';
+    location.href = '/store/checkout/';
   });
 
   document.addEventListener('DOMContentLoaded', function(){ sync(); paintPlans(); });
