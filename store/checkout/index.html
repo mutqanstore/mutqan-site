@@ -87,7 +87,16 @@
   <span class="flabel">واتساب</span>
 </a><script>
 document.addEventListener('DOMContentLoaded', function(){
-  var M = window.MUTQAN, cart = M.read(), d = M.readDetails();
+  var M = window.MUTQAN;
+  var DIG = {"d-ec1uw":{"t":"مساعد واتساب للرد على عملاء المتجر","p":49,"img":"/store/img/d-ec1uw.jpg","ph":"https://payhip.com/b/EC1Uw"},"d-qjc4q":{"t":"صفحة هبوط عربية","p":39,"img":"/store/img/d-qjc4q.jpg","ph":"https://payhip.com/b/qjc4Q"},"d-03zqp":{"t":"موقع تعريفي","p":79,"img":"/store/img/d-03zqp.jpg","ph":"https://payhip.com/b/03zqp"},"d-souc9":{"t":"متجر إلكتروني","p":99,"img":"/store/img/d-souc9.jpg","ph":"https://payhip.com/b/sOUc9"},"d-0rfwk":{"t":"منصة تعليمية","p":149,"img":"/store/img/d-0rfwk.jpg","ph":"https://payhip.com/b/0rfWk"},"d-cfkez":{"t":"مونتاج فيديو قصير","p":19,"img":"/store/img/d-cfkez.jpg","ph":"https://payhip.com/b/CfkEz"},"d-rmb4w":{"t":"عمل فيديوهات وإعلانات بالذكاء الصناعي","p":79,"img":"/store/img/d-rmb4w.jpg","ph":"https://payhip.com/b/rmB4W"},"d-ulekq":{"t":"عرض تقديمي","p":19,"img":"/store/img/d-ulekq.jpg","ph":"https://payhip.com/b/ULEKQ"},"d-anixe":{"t":"تفريغ صوتي مع ملخص","p":12,"img":"/store/img/d-anixe.jpg","ph":"https://payhip.com/b/AniXE"},"d-mnwng":{"t":"حزمة السيرة الذاتية بنظام ATS — لأي تخصص","p":11,"img":"/store/img/d-mnwng.jpg","ph":"https://payhip.com/b/MnWNg"},"d-1puym":{"t":"حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC","p":17,"img":"/store/img/d-1puym.jpg","ph":"https://payhip.com/b/1puYm"},"d-i2h6e":{"t":"حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة","p":11,"img":"/store/img/d-i2h6e.jpg","ph":"https://payhip.com/b/I2H6e"}};
+  try{
+    var add = new URLSearchParams(location.search).get('add');
+    if(add && DIG[add]){
+      var g = DIG[add];
+      M.write([{id:add, qty:1, title:g.t, price:g.p, img:g.img, cur:'USD', dig:true, payhip:g.ph}]);
+    }
+  }catch(e){}
+  var cart = M.read(), d = M.readDetails();
   var empty = document.getElementById('coEmpty'), wrap = document.getElementById('coWrap'),
       list = document.getElementById('coList'), totals = document.getElementById('coTotals'),
       det = document.getElementById('coDetails'), wa = document.getElementById('waOrder'),
