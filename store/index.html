@@ -93,10 +93,12 @@ h2{font-size:23px;margin:0 0 6px}
 footer{background:var(--ink);color:#9FB5AE;font-size:13px;padding:22px 0}
 footer .frow{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center}
 footer a{color:#CFE3DC}
-.install-bar{position:fixed;bottom:84px;inset-inline-start:16px;z-index:60;display:flex;align-items:center;gap:6px;background:#0B1F1B;color:#EAF4F0;border:1px solid #265246;border-radius:999px;padding:7px 12px;font-size:13.5px;box-shadow:0 12px 26px rgba(11,31,27,.28)}
+.install-bar{display:flex;align-items:center;justify-content:center;gap:10px;background:#0B1F1B;color:#EAF4F0;border-top:1px solid #265246;border-bottom:1px solid #265246;padding:9px 14px;font-size:13px;text-align:center}
+.install-bar[hidden]{display:none}
 .install-bar button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 4px}
-.install-bar .ib-main{font-weight:600}
-.install-bar .ib-close{font-size:16px;line-height:1;opacity:.7}
+.install-bar .ib-main{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.install-bar .ib-close{font-size:17px;line-height:1;opacity:.6}
+.install-bar.ios-hint{background:#123029;color:#9FBDB4;font-size:12.5px;padding:7px 14px}
 </style>
 </head>
 <body>
@@ -104,7 +106,7 @@ footer a{color:#CFE3DC}
   <div class="wrap">
     <div class="top">
       <div class="brand"><img class="logo" src="../logo-full-cream.png" alt="متقن — MUTQAN" width="91" height="44"></div>
-      <nav><a href="/">الرئيسية</a><a href="/#products">منتجاتنا الرقمية</a><a href="https://wa.me/962778839899" target="_blank" rel="noopener">واتساب</a></nav>
+      <nav><a href="../">الرئيسية</a><a href="../#products">منتجاتنا الرقمية</a><a href="https://wa.me/962778839899" target="_blank" rel="noopener">واتساب</a></nav>
     </div>
     <h1>كل ماتحتاجه بضغطه واحده …<br><em>المئات من المنتجات والاجهزه التي تلبي احتياجاتكم ❤️</em></h1>
     <div class="chips">
@@ -113,6 +115,15 @@ footer a{color:#CFE3DC}
     </div>
   </div>
 </header>
+
+<div id="iosHint" class="install-bar ios-hint" hidden>
+  <span>للآيفون: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</span>
+</div>
+<div id="installBar" class="install-bar" hidden>
+  <span>ثبّت متقن كتطبيق على جهازك</span>
+  <button id="installBtn" class="ib-main" type="button">تثبيت</button>
+  <button id="installClose" class="ib-close" type="button" aria-label="إغلاق">×</button>
+</div>
 
 <div class="jump"><div class="wrap"><a href="#العناية-الشخصية">العناية الشخصية</a><a href="#المطبخ">المطبخ</a><a href="#الأجهزة-المنزلية">الأجهزة المنزلية</a><a href="#الإلكترونيات">الإلكترونيات</a><a href="#الأم-والطفل">الأم والطفل</a><a href="#الصحة-واللياقة">الصحة واللياقة</a></div></div>
 
@@ -664,14 +675,10 @@ footer a{color:#CFE3DC}
 <footer>
   <div class="wrap frow">
     <span>سوق متقن · عمّان، الأردن · © 2026</span>
-    <span><a href="/">الرئيسية</a> · <a href="/#products">منتجاتنا الرقمية</a> · <a href="https://wa.me/962778839899" target="_blank" rel="noopener">واتساب</a></span>
+    <span><a href="../">الرئيسية</a> · <a href="../#products">منتجاتنا الرقمية</a> · <a href="https://wa.me/962778839899" target="_blank" rel="noopener">واتساب</a></span>
   </div>
 </footer>
 
-<div id="installBar" class="install-bar" hidden>
-  <button id="installBtn" class="ib-main" type="button">ثبّت التطبيق</button>
-  <button id="installClose" class="ib-close" type="button" aria-label="إغلاق">×</button>
-</div>
 <script>
 (function(){
   if('serviceWorker' in navigator){
@@ -682,9 +689,15 @@ footer a{color:#CFE3DC}
   var bar=document.getElementById('installBar'), btn=document.getElementById('installBtn'), close=document.getElementById('installClose');
   if(!bar||!btn) return;
   var deferred=null;
-  if(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches){ bar.hidden=true; return; }
+  var iosHint=document.getElementById('iosHint');
+  var standalone=(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone===true;
+  if(standalone){ bar.hidden=true; if(iosHint) iosHint.hidden=true; return; }
+  var ua=navigator.userAgent||'';
+  var isIOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(isIOS && iosHint) iosHint.hidden=false;
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferred=e; bar.hidden=false;
+    if(iosHint) iosHint.hidden=true;
   });
   btn.addEventListener('click', function(){
     if(!deferred) return;
