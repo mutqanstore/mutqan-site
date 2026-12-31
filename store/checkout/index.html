@@ -117,8 +117,7 @@ document.addEventListener('DOMContentLoaded', function(){
         'الموبايل': d.phone||'-',
         'الإيميل': d.mail||'-',
         'طريقة الدفع': m,
-        'الأصناف': mailItems.join('
-'),
+        'الأصناف': mailItems.join('\n'),
         'الإجمالي': M.money(s) + ' د.أ',
         'المكسب المتوقع': M.money(profit) + ' د.أ'
       };
