@@ -159,9 +159,7 @@ document.addEventListener('DOMContentLoaded', function(){
                    (lp === null ? ' (المكسب: غير معروف)' : ' (المكسب: ' + M.money(lp) + ' د.أ)'));
   });
   profit = Math.round(profit * 100) / 100;
-  var detailsBox = document.getElementById('coDetailsBox');
-  if(detailsBox && !phys.length) detailsBox.hidden = true;
-  var editable = phys.length > 0;
+  var editable = true;
   var editLink = document.getElementById('coEditLink');
   if(editLink && editable) editLink.style.display = 'none';
   if(editable){
@@ -194,7 +192,6 @@ document.addEventListener('DOMContentLoaded', function(){
     return {name: d.name||'', mail: d.mail||'', phone: d.phone||'', addr: d.addr||''};
   }
   function checkDetails(){
-    if(!phys.length) return true;
     var v = nowD(), err = document.getElementById('coErr'), msg = [];
     if(!v.name) msg.push('اكتب الاسم');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.mail)) msg.push('الإيميل مش صح');
