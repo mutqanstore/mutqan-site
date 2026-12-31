@@ -63,7 +63,7 @@
           <input type="hidden" name="custom" id="ppCustom" value="">
           <input type="hidden" name="return" value="https://mutqan.top/store/thanks/">
           <input type="hidden" name="cancel_return" value="https://mutqan.top/store/checkout/">
-          <button class="btn-lg btn-green" type="submit" id="ppBtn" style="width:100%">الدفع عن طريق باي بال</button>
+          <button class="paybtn" type="submit" id="ppBtn"><img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-color.svg" alt="PayPal" width="96" height="24"><span>الدفع عن طريق باي بال</span></button>
         </form>
         <div id="payhipWrap" style="margin-top:10px"></div>
         <p class="small" style="margin:12px 0 0" id="digTotalLine"></p>
@@ -93,8 +93,12 @@ document.addEventListener('DOMContentLoaded', function(){
   try{
     var add = new URLSearchParams(location.search).get('add');
     if(add && DIG[add]){
-      var g = DIG[add];
-      M.write([{id:add, qty:1, title:g.t, price:g.p, img:g.img, cur:'USD', dig:true, payhip:g.ph}]);
+      var g = DIG[add], cur0 = M.read(), found = false;
+      for(var i = 0; i < cur0.length; i++){ if(cur0[i].id === add){ found = true; } }
+      if(!found){
+        cur0.push({id:add, qty:1, title:g.t, price:g.p, img:g.img, cur:'USD', dig:true, payhip:g.ph});
+        M.write(cur0);
+      }
     }
   }catch(e){}
   var cart = M.read(), d = M.readDetails();
@@ -205,6 +209,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var cs = document.querySelectorAll('.crumbs span'); if(cs.length) cs[cs.length-1].textContent = 'سلة المشتريات';
     document.title = 'سلة المشتريات — سوق متقن';
   }
+  var CARD_ICON = "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='2.5'></rect><path d='M2 10h20'></path><path d='M6 15h4'></path></svg>";
   function payhipCartUrl(items){
     var links = [], qtys = [];
     items.forEach(function(it){
@@ -225,14 +230,14 @@ document.addEventListener('DOMContentLoaded', function(){
     if(dig.length === 1){
       var one = dig[0];
       if(one.payhip){
-        ph = '<a class="btn-lg btn-outline" id="phBtn" href="' + payhipCartUrl(dig) + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px">الدفع بكارت بنك أو كارت ائتماني</a>';
+        ph = '<a class="paybtn" id="phBtn" href="' + payhipCartUrl(dig) + '" target="_blank" rel="noopener" style="margin-top:10px">' + CARD_ICON + '<span>الدفع بكارت بنك أو كارت ائتماني</span></a>';
         digNote.textContent = 'المنتجات الرقمية بتتسلم أونلاين. اختار طريقة الدفع: باي بال، أو كارت بنكي/ائتماني (بيكمّل على بيهيب).';
       } else {
         digNote.textContent = 'المنتج ده لسه مفيش له دفع بالكارت، بس تقدر تدفع بباي بال.';
       }
     } else {
       digNote.textContent = 'باي بال بيدفع كل الأصناف الرقمية مرة واحدة، والكارت بيفتح سلة بيهيب بكل الأصناف مرة واحدة:';
-      ph = '<a class="btn-lg btn-outline" id="phBtn" href="' + payhipCartUrl(dig) + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px">الدفع بكارت بنك أو كارت ائتماني</a>';
+      ph = '<a class="paybtn" id="phBtn" href="' + payhipCartUrl(dig) + '" target="_blank" rel="noopener" style="margin-top:10px">' + CARD_ICON + '<span>الدفع بكارت بنك أو كارت ائتماني</span></a>';
       ph += '<p class="small" style="margin:10px 0 0">الزرار بيفتح سلة بيهيب وفيها كل الأصناف الرقمية اللي فوق، وتكمّل الدفع هناك مرة واحدة.</p>';
     }
     payhipWrap.innerHTML = ph;
