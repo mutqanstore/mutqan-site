@@ -17,12 +17,14 @@
     if(found){ found.qty = (found.qty||1) + (qty||1); }
     else{
       var meta = document.getElementById('pdata-'+id);
-      var item = {id:id, qty:qty||1, title:'', price:0, img:'', cur:'د.أ'};
+      var item = {id:id, qty:qty||1, title:'', price:0, img:'', cur:'د.أ', dig:false, payhip:''};
       if(meta){
         item.title = meta.getAttribute('data-title')||'';
         item.price = parseFloat(meta.getAttribute('data-price')||'0');
         item.img   = meta.getAttribute('data-img')||'';
         item.cur   = meta.getAttribute('data-cur')||'د.أ';
+        item.dig   = meta.getAttribute('data-dig')==='1';
+        item.payhip= meta.getAttribute('data-payhip')||'';
       }
       c.push(item);
     }

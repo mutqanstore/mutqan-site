@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سلة الشراء — سوق متقن</title>
-<meta name="description" content="سلة الشراء: راجع المنتجات، اكتب العنوان والموبايل والإيميل، وكمّل للدفع.">
+<meta name="description" content="سلة الشراء: راجع المنتجات، اكتب بياناتك، وكمّل للدفع.">
 <meta name="theme-color" content="#0B1F1B">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -30,7 +30,7 @@
     </nav>
     <div class="crumbs"><a href="/store/">الأقسام</a> <b>›</b> <span>السلة</span></div>
     <h1>سلة الشراء</h1>
-    <p>راجع اللي في السلة، واكتب العنوان ورقم الموبايل والإيميل، وبعدها كمّل للدفع.</p>
+    <p>راجع اللي في السلة، واكتب بياناتك، وبعدها كمّل للدفع.</p>
     
   </div>
 </header>
@@ -41,17 +41,17 @@
     <div id="cartWrap">
       <div id="cartEmpty" class="empty" hidden>السلة فاضية. <a href="/store/">اختار من الأقسام</a>.</div>
       <div id="cartList" class="cartlist"></div>
-      <div class="total" id="cartTotal" hidden><span>الإجمالي</span><span><span class="num" id="cartSum">0</span> د.أ</span></div>
+      <div id="cartTotals" hidden></div>
     </div>
     <div class="formbox" style="margin-top:18px" id="detailsBox" hidden>
-      <h2 style="font-size:18px;margin:0 0 12px">بيانات التوصيل</h2>
+      <h2 style="font-size:18px;margin:0 0 12px">بياناتك</h2>
       <p class="err" id="formErr" hidden></p>
       <div class="field"><label for="fname">الاسم</label><input id="fname" autocomplete="name" required></div>
-      <div class="field"><label for="faddr">العنوان</label><textarea id="faddr" autocomplete="street-address" placeholder="المدينة، المنطقة، الشارع، وأقرب علامة"></textarea></div>
-      <div class="field"><label for="fphone">رقم الموبايل</label><input id="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+962 7X XXX XXXX"></div>
+      <div class="field" id="faddrWrap"><label for="faddr">العنوان</label><textarea id="faddr" autocomplete="street-address" placeholder="المدينة، المنطقة، الشارع، وأقرب علامة"></textarea></div>
+      <div class="field" id="fphoneWrap"><label for="fphone">رقم الموبايل</label><input id="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+962 7X XXX XXXX"></div>
       <div class="field"><label for="femail">الإيميل</label><input id="femail" type="email" autocomplete="email" placeholder="name@example.com"></div>
       <button class="btn-lg btn-solid" id="toCheckout" type="button" style="width:100%">كمّل للدفع</button>
-      <p class="small" style="margin:10px 0 0">بياناتك بتتحفظ على جهازك بس لحد ما تبعت الطلب.</p>
+      <p class="small" style="margin:10px 0 0">بنبعت تفاصيل الطلب والمنتجات الرقمية على الإيميل ده.</p>
     </div>
   </div>
 </section>
@@ -62,27 +62,37 @@
 document.addEventListener('DOMContentLoaded', function(){
   var M = window.MUTQAN, cart = M.read();
   var list = document.getElementById('cartList'), empty = document.getElementById('cartEmpty'),
-      total = document.getElementById('cartTotal'), sum = document.getElementById('cartSum'),
-      details = document.getElementById('detailsBox');
+      totals = document.getElementById('cartTotals'), details = document.getElementById('detailsBox'),
+      addrWrap = document.getElementById('faddrWrap'), phoneWrap = document.getElementById('fphoneWrap');
+  var hasPhys = false;
   function render(){
     cart = M.read();
     list.innerHTML = '';
-    if(!cart.length){ empty.hidden = false; total.hidden = true; details.hidden = true; return; }
-    empty.hidden = true; total.hidden = false; details.hidden = false;
-    var s = 0;
+    if(!cart.length){ empty.hidden = false; totals.hidden = true; details.hidden = true; return; }
+    empty.hidden = true; totals.hidden = false; details.hidden = false;
+    var sums = {}, hasDig = false;
+    hasPhys = false;
     cart.forEach(function(it){
-      s += (it.price||0) * (it.qty||1);
+      var cur = it.cur || 'د.أ';
+      sums[cur] = (sums[cur]||0) + (it.price||0) * (it.qty||1);
+      if(cur === 'USD') hasDig = true; else hasPhys = true;
+      var href = it.dig ? '/store/digital/' : '/store/p/'+it.id+'/';
       var row = document.createElement('div');
       row.className = 'citem';
-      row.innerHTML = '<a href="/store/p/'+it.id+'/"><img src="'+it.img+'" alt=""></a>' +
-        '<div><h3><a href="/store/p/'+it.id+'/">'+it.title+'</a></h3>' +
+      row.innerHTML = '<a href="'+href+'"><img src="'+it.img+'" alt=""></a>' +
+        '<div><h3><a href="'+href+'">'+it.title+'</a>'+(it.dig?' <span class="tag" style="font-size:11px">رقمي</span>':'')+'</h3>' +
         '<span class="small">'+M.money(it.price)+' '+(it.cur||'د.أ')+' × '+it.qty+'</span>' +
         '<div class="cline"><span class="price">'+M.money((it.price||0)*(it.qty||1))+' <small>'+(it.cur||'د.أ')+'</small></span>' +
         '<span class="qty"><button type="button" data-dec="'+it.id+'">−</button><input value="'+it.qty+'" readonly aria-label="الكمية"><button type="button" data-inc="'+it.id+'">+</button></span>' +
         '<button class="rm" type="button" data-rm="'+it.id+'">احذف</button></div></div>';
       list.appendChild(row);
     });
-    sum.textContent = M.money(s);
+    var rows = '';
+    if(sums['د.أ']) rows += '<div class="total"><span>إجمالي المنتجات (توصيل)</span><span><span class="num">'+M.money(sums['د.أ'])+'</span> د.أ</span></div>';
+    if(sums['USD']) rows += '<div class="total" style="margin-top:8px"><span>إجمالي المنتجات الرقمية</span><span><span class="num">$'+M.money(sums['USD'])+'</span> USD</span></div>';
+    totals.innerHTML = rows;
+    if(addrWrap) addrWrap.style.display = hasPhys ? '' : 'none';
+    if(phoneWrap) phoneWrap.style.display = hasPhys ? '' : 'none';
   }
   list.addEventListener('click', function(e){
     var b = e.target.closest('button'); if(!b) return;
@@ -108,9 +118,9 @@ document.addEventListener('DOMContentLoaded', function(){
         err = document.getElementById('formErr');
     var msg = [];
     if(!name) msg.push('اكتب الاسم');
-    if(addr.length < 8) msg.push('اكتب العنوان بالتفصيل');
-    if(phone.replace(/\D/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) msg.push('الإيميل مش صح');
+    if(hasPhys && addr.length < 8) msg.push('اكتب العنوان بالتفصيل');
+    if(hasPhys && phone.replace(/\\D/g,'').length < 8) msg.push('رقم الموبايل مش مكتمل');
+    if(!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(mail)) msg.push('الإيميل مش صح');
     if(msg.length){ err.hidden = false; err.textContent = msg.join(' · '); return; }
     err.hidden = true;
     M.saveDetails({name:name, addr:addr, phone:phone, mail:mail});

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الدفع — سوق متقن</title>
-<meta name="description" content="صفحة الدفع في سوق متقن: راجع الطلب وأكّد التوصيل وطريقة الدفع.">
+<meta name="description" content="صفحة الدفع في سوق متقن: باي بال، أو كارت بنكي أو ائتماني، أو الدفع عند الاستلام.">
 <meta name="theme-color" content="#0B1F1B">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -30,7 +30,7 @@
     </nav>
     <div class="crumbs"><a href="/store/">الأقسام</a> <b>›</b> <a href="/store/cart/">السلة</a> <b>›</b> <span>الدفع</span></div>
     <h1>الدفع</h1>
-    <p>راجع الطلب، وبعدها ابعت الطلب على واتساب وبنأكد معاك طريقة الدفع والتوصيل.</p>
+    <p>راجع الطلب، وبعدها اختار طريقة الدفع.</p>
     
   </div>
 </header>
@@ -41,24 +41,42 @@
     <div id="coEmpty" class="empty" hidden>مفيش حاجة في السلة. <a href="/store/">اختار من الأقسام</a>.</div>
     <div id="coWrap" hidden>
       <div class="cartlist" id="coList"></div>
-      <div class="total"><span>الإجمالي</span><span><span class="num" id="coSum">0</span> د.أ</span></div>
+      <div id="coTotals"></div>
 
       <div class="formbox" style="margin-top:18px">
-        <h2 style="font-size:18px;margin:0 0 10px">بيانات التوصيل</h2>
+        <h2 style="font-size:18px;margin:0 0 10px">بياناتك</h2>
         <div id="coDetails" class="small" style="line-height:2"></div>
         <a class="small" href="/store/cart/">تعديل البيانات</a>
       </div>
 
-      <div class="paybox">
+      <div class="paybox" id="payDigital" hidden>
+        <h3>الدفع</h3>
+        <p class="small" style="margin:0 0 12px" id="digNote">المنتجات الرقمية بتتسلم أونلاين. اختار طريقة الدفع:</p>
+        <form id="ppForm" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+          <input type="hidden" name="cmd" value="_xclick">
+          <input type="hidden" name="business" value="leeda1985727@gmail.com">
+          <input type="hidden" name="item_name" id="ppItem" value="">
+          <input type="hidden" name="amount" id="ppAmount" value="">
+          <input type="hidden" name="currency_code" value="USD">
+          <input type="hidden" name="no_shipping" value="1">
+          <input type="hidden" name="no_note" value="1">
+          <input type="hidden" name="return" value="https://mutqan.top/store/thanks/">
+          <input type="hidden" name="cancel_return" value="https://mutqan.top/store/checkout/">
+          <button class="btn-lg btn-green" type="submit" id="ppBtn" style="width:100%">الدفع عن طريق باي بال</button>
+        </form>
+        <div id="payhipWrap" style="margin-top:10px"></div>
+        <p class="small" style="margin:12px 0 0" id="digTotalLine"></p>
+      </div>
+
+      <div class="paybox" id="payCOD" hidden>
         <h3>الدفع عند الاستلام</h3>
         <p class="small" style="margin:0 0 12px">المندوب بيحصّل الفلوس كاش لما يوصلك الطلب. ابعت الطلب على واتساب وفيه كل تفاصيله، وبنأكد معاك العنوان والتوصيل والسعر قبل الشحن.</p>
         <a class="btn-lg btn-green" id="waOrder" href="https://wa.me/962778839899" target="_blank" rel="noopener">تأكيد الطلب</a>
       </div>
 
-      <div class="paybox off" style="margin-top:14px">
-        <h3>الدفع بالكارت<span class="tag">قيد التفعيل</span></h3>
-        <p class="small" style="margin:0">لسه محتاجين مزوّد دفع (زي Payhip أو PayPal أو بوابة بنكية) وحساب شغّال عليه.
-        أول ما يبقى متفعّل، الزرار ده بيتحول لصفحة الدفع الآمنة.</p>
+      <div class="paybox off" style="margin-top:14px" id="payCardSoon" hidden>
+        <h3>الدفع بالكارت للمنتجات المشحونة<span class="tag">قيد التفعيل</span></h3>
+        <p class="small" style="margin:0">الدفع بالكارت شغّال دلوقتي على المنتجات الرقمية. للمنتجات المشحونة لسه محتاجين بوابة دفع، وأول ما تتفعّل الزرار ده بيتحوّل لصفحة الدفع الآمنة.</p>
         <button class="btn-lg btn-outline" type="button" disabled style="margin-top:12px;opacity:.6;cursor:not-allowed">الدفع بالكارت — قريباً</button>
       </div>
     </div>
@@ -71,44 +89,47 @@
 document.addEventListener('DOMContentLoaded', function(){
   var M = window.MUTQAN, cart = M.read(), d = M.readDetails();
   var empty = document.getElementById('coEmpty'), wrap = document.getElementById('coWrap'),
-      list = document.getElementById('coList'), sum = document.getElementById('coSum'),
-      det = document.getElementById('coDetails'), wa = document.getElementById('waOrder');
+      list = document.getElementById('coList'), totals = document.getElementById('coTotals'),
+      det = document.getElementById('coDetails'), wa = document.getElementById('waOrder'),
+      payDigital = document.getElementById('payDigital'), payCOD = document.getElementById('payCOD'),
+      payCardSoon = document.getElementById('payCardSoon'), payhipWrap = document.getElementById('payhipWrap'),
+      digNote = document.getElementById('digNote'), digTotalLine = document.getElementById('digTotalLine'),
+      ppItem = document.getElementById('ppItem'), ppAmount = document.getElementById('ppAmount'),
+      ppForm = document.getElementById('ppForm'), ppBtn = document.getElementById('ppBtn');
   if(!cart.length){ empty.hidden = false; return; }
   wrap.hidden = false;
-  var s = 0, lines = [];
+  var dig = [], phys = [], digTotal = 0, physTotal = 0, lines = [];
   cart.forEach(function(it){
-    s += (it.price||0) * (it.qty||1);
+    var cur = it.cur || 'د.أ';
+    var line = (it.price||0) * (it.qty||1);
+    if(cur === 'USD'){ dig.push(it); digTotal += line; } else { phys.push(it); physTotal += line; }
     var row = document.createElement('div');
     row.className = 'citem';
-    row.innerHTML = '<a href="/store/p/'+it.id+'/"><img src="'+it.img+'" alt=""></a>' +
-      '<div><h3>'+it.title+'</h3><span class="small">'+M.money(it.price)+' '+(it.cur||'د.أ')+' × '+it.qty+'</span>' +
-      '<div class="cline"><span class="price">'+M.money((it.price||0)*(it.qty||1))+' <small>'+(it.cur||'د.أ')+'</small></span></div></div>';
+    row.innerHTML = '<a href="'+(it.dig?'/store/digital/':'/store/p/'+it.id+'/')+'"><img src="'+it.img+'" alt=""></a>' +
+      '<div><h3>'+it.title+'</h3><span class="small">'+M.money(it.price)+' '+cur+' × '+it.qty+'</span>' +
+      '<div class="cline"><span class="price">'+M.money(line)+' <small>'+cur+'</small></span></div></div>';
     list.appendChild(row);
-    lines.push('- ' + it.title + ' × ' + it.qty + ' = ' + M.money((it.price||0)*(it.qty||1)) + ' ' + (it.cur||'د.أ'));
+    lines.push('- ' + it.title + ' × ' + it.qty + ' = ' + M.money(line) + ' ' + cur);
   });
-  sum.textContent = M.money(s);
-  var m = 'الدفع عند الاستلام';
+  var rows = '';
+  if(physTotal) rows += '<div class="total"><span>إجمالي المنتجات (توصيل)</span><span><span class="num">'+M.money(physTotal)+'</span> د.أ</span></div>';
+  if(digTotal) rows += '<div class="total" style="margin-top:8px"><span>إجمالي المنتجات الرقمية</span><span><span class="num">$'+M.money(digTotal)+'</span> USD</span></div>';
+  totals.innerHTML = rows;
   var COST = {"10003":5,"10042":8,"10121":10,"10157":3.5,"10416":13,"10471":5.5,"10472":7.5,"10484":13,"10547":7,"10556":6,"10558":7.5,"10580":18,"10590":9,"10602":15,"10611":15,"10614":8,"10618":9,"10661":7.5,"10670":13,"10671":33,"10672":10.5,"10673":9,"10674":8,"10679":8,"10681":10.5,"10682":12,"10683":6.5,"10684":6,"10685":6.5,"10686":16,"10687":12,"10689":6.5,"10690":16,"10691":18,"10692":5};
   var profit = 0, mailItems = [];
-  cart.forEach(function(it){
+  phys.forEach(function(it){
     var cost = COST[it.id];
-    var lineProfit = (cost === undefined || cost === null) ? null : Math.round(((it.price||0) - cost) * (it.qty||1) * 100) / 100;
-    if(lineProfit !== null){ profit += lineProfit; }
-    mailItems.push(it.title + ' × ' + it.qty + ' = ' + M.money((it.price||0)*(it.qty||1)) + ' ' + (it.cur||'د.أ') +
-                   (lineProfit === null ? ' (المكسب: غير معروف)' : ' (المكسب: ' + M.money(lineProfit) + ' د.أ)'));
+    var lp = (cost === undefined || cost === null) ? null : Math.round(((it.price||0) - cost) * (it.qty||1) * 100) / 100;
+    if(lp !== null){ profit += lp; }
+    mailItems.push(it.title + ' × ' + it.qty + ' = ' + M.money((it.price||0)*(it.qty||1)) + ' د.أ' +
+                   (lp === null ? ' (المكسب: غير معروف)' : ' (المكسب: ' + M.money(lp) + ' د.أ)'));
   });
   profit = Math.round(profit * 100) / 100;
   det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
-                  '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div>' +
-                  '<div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' +
-                  '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>' +
-                  '<div><b>طريقة الدفع:</b> ' + m + '</div>';
-  var text = 'طلب من سوق متقن:\n' + lines.join('\n') + '\n\nالإجمالي: ' + M.money(s) + ' د.أ\n' +
-             'طريقة الدفع: ' + m + '\n\n' +
-             'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
-  wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
-  // نسخة على الإيميل — فيها المكسب، وبتتبعت في نفس اللحظة (fire and forget)
-  wa.addEventListener('click', function(){
+                  (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '') +
+                  '<div><b>الإيميل:</b> ' + (d.mail||'-') + '</div>';
+
+  function notify(method){
     try{
       var data = {
         _subject: 'طلب جديد من سوق متقن',
@@ -116,14 +137,60 @@ document.addEventListener('DOMContentLoaded', function(){
         'العنوان': d.addr||'-',
         'الموبايل': d.phone||'-',
         'الإيميل': d.mail||'-',
-        'طريقة الدفع': m,
-        'الأصناف': mailItems.join('\n'),
-        'الإجمالي': M.money(s) + ' د.أ',
-        'المكسب المتوقع': M.money(profit) + ' د.أ'
+        'طريقة الدفع': method,
+        'الأصناف': lines.join('\n'),
+        'المنتجات المشحونة': mailItems.length ? mailItems.join('\n') : '-',
+        'الإجمالي': (physTotal ? M.money(physTotal)+' د.أ' : '') + (physTotal && digTotal ? ' + ' : '') + (digTotal ? '$'+M.money(digTotal) : ''),
+        'المكسب المتوقع': physTotal ? M.money(profit) + ' د.أ' : '-'
       };
       fetch('https://formspree.io/f/mdezjeyl', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
     }catch(e){}
-  });
+  }
+
+  // ---- digital: PayPal + Payhip card ----
+  if(dig.length){
+    payDigital.hidden = false;
+    ppAmount.value = digTotal.toFixed(2);
+    ppItem.value = 'متقن — ' + dig.map(function(i){ return i.title; }).join(' | ').slice(0, 200);
+    digTotalLine.textContent = 'الإجمالي الرقمي: $' + M.money(digTotal) + ' USD';
+    var ph = '';
+    if(dig.length === 1){
+      var one = dig[0];
+      if(one.payhip){
+        ph = '<a class="btn-lg btn-outline" id="phBtn" href="' + one.payhip + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:10px">الدفع عن طريق كارت بنكي او كارت ائتماني</a>';
+        digNote.textContent = 'المنتجات الرقمية بتتسلم أونلاين. اختار طريقة الدفع: باي بال، أو كارت بنكي/ائتماني (بيكمّل على بيهيب).';
+      } else {
+        digNote.textContent = 'المنتج ده لسه مفيش له دفع بالكارت، بس تقدر تدفع بباي بال.';
+      }
+    } else {
+      digNote.textContent = 'باي بال بيدفع كل الأصناف الرقمية مرة واحدة. الكارت بيتمم صنف واحد في المرة على بيهيب — دوّس على الصنف اللي عايزه:';
+      dig.forEach(function(it){
+        ph += '<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #E4DACA;border-radius:12px;padding:10px;margin-top:8px">' +
+              '<span class="small" style="flex:1">' + it.title + ' — $' + M.money((it.price||0)*(it.qty||1)) + '</span>' +
+              (it.payhip ? '<a class="btn-lg btn-outline" data-ph="'+it.id+'" href="' + it.payhip + '" target="_blank" rel="noopener" style="padding:8px 12px;font-size:13px">الدفع عن طريق كارت بنكي او كارت ائتماني</a>' : '<span class="small">كارت: مش متاح</span>') +
+              '</div>';
+      });
+      ph += '<p class="small" style="margin:10px 0 0">ملاحظة: بيهيب بيكمّل منتج واحد في كل عملية. لو عايز تشتري أكتر من منتج رقمي بكارت، اشتري كل واحد لوحده.</p>';
+    }
+    payhipWrap.innerHTML = ph;
+    payhipWrap.addEventListener('click', function(e){
+      var a = e.target.closest('a[data-ph], #phBtn'); if(!a) return;
+      notify('كارت بنكي/ائتماني عبر بيهيب');
+    });
+    ppForm.addEventListener('submit', function(){ notify('باي بال'); });
+  }
+
+  // ---- physical: cash on delivery ----
+  if(phys.length){
+    payCOD.hidden = false;
+    var m = 'الدفع عند الاستلام';
+    var text = 'طلب من سوق متقن:\n' + mailItems.join('\n') + '\n\nالإجمالي: ' + M.money(physTotal) + ' د.أ\n' +
+               'طريقة الدفع: ' + m + '\n\n' +
+               'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-') + '\nالإيميل: ' + (d.mail||'-');
+    wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
+    wa.addEventListener('click', function(){ notify('الدفع عند الاستلام'); });
+    payCardSoon.hidden = false;
+  }
 });
 </script>
 <footer>
