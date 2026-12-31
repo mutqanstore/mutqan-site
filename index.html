@@ -246,7 +246,7 @@ footer a:hover{color:#fff}
           </ul>
           <p class="rev">عرض سعر واضح قبل ما نبدأ</p>
           <p class="excl">غير مشمول: رسوم واتساب أو اشتراكات المنصات الشهرية.</p>
-          <a class="buy orderlink" href="#order" data-service="AI Virtual Office &amp; AI Employees">اطلبها الآن</a>
+          <a class="buy" href="#order" data-service="AI Virtual Office &amp; AI Employees">اطلبها الآن</a>
           <a class="buy" style="margin-top:8px" href="https://wa.me/962778839899" target="_blank" rel="noopener">اطلب عرض سعر</a>
         </article>
 
@@ -619,7 +619,7 @@ footer a:hover{color:#fff}
 
 
 <script>
-document.querySelectorAll('.orderlink').forEach(function(b){
+document.querySelectorAll('.orderlink, .buy[data-service]').forEach(function(b){
   b.addEventListener('click', function(){
     var sel=document.getElementById('serviceSelect');
     if(sel){ sel.value=b.getAttribute('data-service'); }
