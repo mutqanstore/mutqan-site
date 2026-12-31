@@ -631,8 +631,9 @@ document.querySelectorAll('.orderlink').forEach(function(b){
   if(standalone){ bar.hidden=true; if(iosHint) iosHint.hidden=true; return; }
   var ua=navigator.userAgent||'';
   var isIOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(isIOS && iosHint) iosHint.hidden=false;
+  if(isIOS){ bar.hidden=true; if(iosHint) iosHint.hidden=false; }
   window.addEventListener('beforeinstallprompt', function(e){
+    if(isIOS) return;
     e.preventDefault(); deferred=e; bar.hidden=false;
     if(iosHint) iosHint.hidden=true;
   });
