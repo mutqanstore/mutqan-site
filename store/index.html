@@ -102,7 +102,7 @@ footer a{color:#CFE3DC}
 .float{position:fixed;inset-inline-end:18px;bottom:18px;z-index:50;background:#1FAF54;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;box-shadow:0 14px 30px rgba(11,31,27,.32);font-size:15px;display:inline-flex;align-items:center;gap:9px;border:3px solid #E11D2E}
 .float svg{width:22px;height:22px;flex:0 0 auto}
 .float:hover{background:#189a49}
-@media(max-width:620px){.float .flabel{display:none}.float{padding:16px}.float svg{width:27px;height:27px}}
+@media(max-width:620px){.float .flabel{display:none}.float{padding:16px;bottom:calc(env(safe-area-inset-bottom, 0px) + 34px)}.float svg{width:27px;height:27px}}
 .install-bar{display:flex;align-items:center;justify-content:center;gap:10px;background:#0B1F1B;color:#EAF4F0;border-top:1px solid #265246;border-bottom:1px solid #265246;padding:9px 14px;font-size:13px;text-align:center}
 .install-bar[hidden]{display:none}
 .install-bar button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 4px}
