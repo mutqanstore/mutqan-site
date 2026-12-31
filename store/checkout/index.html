@@ -225,11 +225,6 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   // ---- digital: PayPal + Payhip card ----
-  if(dig.length && !phys.length){
-    var h1 = document.querySelector('.hero h1'); if(h1) h1.textContent = 'سلة المشتريات';
-    var cs = document.querySelectorAll('.crumbs span'); if(cs.length) cs[cs.length-1].textContent = 'سلة المشتريات';
-    document.title = 'سلة المشتريات — سوق متقن';
-  }
   var CARD_ICON = "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='2.5'></rect><path d='M2 10h20'></path><path d='M6 15h4'></path></svg>";
   function payhipCartUrl(items){
     var links = [], qtys = [];
