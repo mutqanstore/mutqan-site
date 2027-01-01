@@ -92,16 +92,20 @@
 
   // «اطلب الخدمة» buttons that lead to the order page (never to the cart)
   document.addEventListener('click', function(e){
-    var b = e.target.closest('[data-order-service]');
+    var b = e.target.closest('[data-order-service],[data-order-plan]');
     if(!b) return;
     e.preventDefault();
-    var svc = b.getAttribute('data-order-service');
-    var grp = b.getAttribute('data-plan-group');
+    var svc = b.getAttribute('data-order-service') || '';
+    var grp = b.getAttribute('data-plan-group') || b.getAttribute('data-order-plan');
+    var extra = '';
     if(grp){
       var id = planPick(grp);
-      if(id && CAT[id]) svc = CAT[id].t;
+      if(id && CAT[id]){
+        svc = CAT[id].t;
+        extra = '&price=' + encodeURIComponent(CAT[id].p) + '&cur=USD&delivery=' + encodeURIComponent('اشتراك شهري');
+      }
     }
-    location.href = '/store/order/?service=' + encodeURIComponent(svc);
+    location.href = '/store/order/?service=' + encodeURIComponent(svc) + extra;
   });
 
   // product page qty stepper + add / buy buttons

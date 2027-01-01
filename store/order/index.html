@@ -54,19 +54,19 @@
       <div class="field"><span>الخدمة</span>
         <select name="service" id="serviceSelect" required>
           <option value="">اختار الخدمة</option>
-          <option value="مساعد واتساب للرد على عملاء المتجر" data-price="49">مساعد واتساب للرد على عملاء المتجر — $49</option>
-          <option value="سيرة ذاتية مكتوبة لك بنظام ATS" data-price="19">سيرة ذاتية مكتوبة لك بنظام ATS — $19</option>
-          <option value="صفحة هبوط عربية" data-price="39">صفحة هبوط عربية — $39</option>
-          <option value="موقع تعريفي" data-price="79">موقع تعريفي — $79</option>
-          <option value="متجر إلكتروني" data-price="99">متجر إلكتروني — $99</option>
-          <option value="منصة تعليمية" data-price="149">منصة تعليمية — $149</option>
-          <option value="مونتاج فيديو قصير" data-price="19">مونتاج فيديو قصير — $19</option>
-          <option value="عمل فيديوهات وإعلانات بالذكاء الصناعي" data-price="79">عمل فيديوهات وإعلانات بالذكاء الصناعي — $79</option>
-          <option value="عرض تقديمي" data-price="19">عرض تقديمي — $19</option>
-          <option value="تفريغ صوتي مع ملخص" data-price="12">تفريغ صوتي مع ملخص — $12</option>
-          <option value="حزمة السيرة الذاتية بنظام ATS — لأي تخصص" data-price="11">حزمة السيرة الذاتية بنظام ATS — لأي تخصص — $11</option>
-          <option value="حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC" data-price="17">حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC — $17</option>
-          <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
+          <option value="مساعد واتساب للرد على عملاء المتجر" data-delivery="3 أيام" data-price="49">مساعد واتساب للرد على عملاء المتجر — $49</option>
+          <option value="سيرة ذاتية مكتوبة لك بنظام ATS" data-delivery="يومان" data-price="19">سيرة ذاتية مكتوبة لك بنظام ATS — $19</option>
+          <option value="صفحة هبوط عربية" data-delivery="3 أيام" data-price="39">صفحة هبوط عربية — $39</option>
+          <option value="موقع تعريفي" data-delivery="5 أيام" data-price="79">موقع تعريفي — $79</option>
+          <option value="متجر إلكتروني" data-delivery="7 أيام" data-price="99">متجر إلكتروني — $99</option>
+          <option value="منصة تعليمية" data-delivery="10 أيام" data-price="149">منصة تعليمية — $149</option>
+          <option value="مونتاج فيديو قصير" data-delivery="يومان" data-price="19">مونتاج فيديو قصير — $19</option>
+          <option value="عمل فيديوهات وإعلانات بالذكاء الصناعي" data-delivery="يومان" data-price="79">عمل فيديوهات وإعلانات بالذكاء الصناعي — $79</option>
+          <option value="عرض تقديمي" data-delivery="يومان" data-price="19">عرض تقديمي — $19</option>
+          <option value="تفريغ صوتي مع ملخص" data-delivery="يومان" data-price="12">تفريغ صوتي مع ملخص — $12</option>
+          <option value="حزمة السيرة الذاتية بنظام ATS — لأي تخصص" data-delivery="تحميل فوري بعد الدفع" data-price="11">حزمة السيرة الذاتية بنظام ATS — لأي تخصص — $11</option>
+          <option value="حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC" data-delivery="تحميل فوري بعد الدفع" data-price="17">حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC — $17</option>
+          <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-delivery="تحميل فوري بعد الدفع" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
         </select>
       </div>
       <div class="field"><span>محتاجه امتى؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></div>
@@ -116,6 +116,9 @@
     else {
       var o = document.createElement('option');
       o.value = want; o.textContent = want; o.selected = true;
+      if(q.price) o.setAttribute('data-price', q.price);
+      if(q.cur) o.setAttribute('data-cur', q.cur);
+      o.setAttribute('data-delivery', q.delivery || 'التوصيل بيتحدد على واتساب حسب العنوان');
       sel.insertBefore(o, sel.options[1] || null);
     }
   }
@@ -127,23 +130,25 @@
   var FS = 'https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var lines = ['طلب جديد من موقع متقن'];
     var data = {};
     fields.forEach(function(p){
       var el = f.querySelector('[name="'+p[0]+'"]');
       if(!el) return;
-      var val, price = '';
-      if(el.tagName === 'SELECT'){
-        var opt = el.options[el.selectedIndex] || {};
-        val = el.value || '';
-        price = (opt.getAttribute && opt.getAttribute('data-price')) || '';
-      } else { val = el.value || ''; }
+      var val = '';
+      if(el.tagName === 'SELECT'){ val = el.value || ''; }
+      else { val = el.value || ''; }
       val = val.trim();
-      if(val){
-        lines.push(p[1] + ': ' + val); data[p[0]] = val;
-        if(price){ lines.push('السعر: $' + price + ' USD'); data['price'] = '$' + price + ' USD'; }
-      }
+      if(val){ data[p[0]] = val; }
     });
+
+    // السعر ومدة التسليم بيتاخدوا تلقائي من الخدمة أو المنتج المختار
+    var sel = f.querySelector('[name="service"]');
+    var opt = sel ? (sel.options[sel.selectedIndex] || {}) : {};
+    var price = (opt.getAttribute && opt.getAttribute('data-price')) || '';
+    var cur = (opt.getAttribute && opt.getAttribute('data-cur')) || '';
+    var delivery = (opt.getAttribute && opt.getAttribute('data-delivery')) || '';
+    if(price){ data.price = cur ? (price + ' ' + cur) : ('$' + price + ' USD'); }
+    if(delivery){ data.delivery = delivery; }
     try{
       data._subject = 'طلب جديد من موقع متقن';
       fetch(FS, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
