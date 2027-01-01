@@ -162,41 +162,55 @@ document.addEventListener('DOMContentLoaded', function(){
   var editable = true;
   var editLink = document.getElementById('coEditLink');
   if(editLink && editable) editLink.style.display = 'none';
-  if(editable){
+  var orderReady = !!(d.name && d.phone);
+  var fN = null, fP = null, fA = null;
+  if(editable && orderReady){
+    det.innerHTML = '';
+    var sum = document.createElement('div');
+    sum.style.cssText = 'color:#0B1F1B;font-size:15px;line-height:2.1';
+    var pairs = [['الاسم', d.name], ['رقم الموبايل', d.phone]];
+    if(physTotal && d.addr) pairs.push(['العنوان', d.addr]);
+    if(d.service) pairs.push(['الخدمة', d.service]);
+    if(d.deadline) pairs.push(['المدة المطلوبة', d.deadline]);
+    if(d.details) pairs.push(['تفاصيل الطلب', d.details]);
+    pairs.forEach(function(pair){
+      var line = document.createElement('div');
+      line.style.color = '#0B1F1B';
+      var b = document.createElement('b');
+      b.textContent = pair[0] + ': ';
+      b.style.color = '#0B1F1B';
+      var v = document.createElement('span');
+      v.textContent = pair[1];
+      v.style.color = '#0B1F1B';
+      line.appendChild(b); line.appendChild(v);
+      sum.appendChild(line);
+    });
+    det.appendChild(sum);
+    var e0 = document.createElement('p');
+    e0.className = 'err'; e0.id = 'coErr'; e0.hidden = true;
+    det.appendChild(e0);
+  } else if(editable){
     det.innerHTML =
       '<div class="field"><label for="coName">الاسم</label><input id="coName" autocomplete="name" required></div>' +
       (physTotal ? '<div class="field"><label for="coAddr">العنوان</label><textarea id="coAddr" autocomplete="street-address"></textarea></div>' : '') +
       '<div class="field"><label for="coPhone">رقم الموبايل</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+962 7X XXX XXXX" required></div>' +
       '<p class="err" id="coErr" hidden></p>';
-    if(d.service || d.deadline || d.details){
-      var extraBox = document.createElement('div');
-      extraBox.className = 'small';
-      extraBox.style.cssText = 'margin-top:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:10px';
-      [['الخدمة', d.service], ['المدة المطلوبة', d.deadline], ['تفاصيل الطلب', d.details]].forEach(function(pair){
-        if(!pair[1]) return;
-        var line = document.createElement('div');
-        var b = document.createElement('b');
-        b.textContent = pair[0] + ': ';
-        line.appendChild(b);
-        line.appendChild(document.createTextNode(pair[1]));
-        extraBox.appendChild(line);
-      });
-      det.appendChild(extraBox);
-    }
-    var fN = document.getElementById('coName'),
-        fP = document.getElementById('coPhone'), fA = document.getElementById('coAddr');
+    fN = document.getElementById('coName');
+    fP = document.getElementById('coPhone');
+    fA = document.getElementById('coAddr');
     if(fN && d.name) fN.value = d.name;
     if(fP && d.phone) fP.value = d.phone;
     if(fA && d.addr) fA.value = d.addr;
-    [fN,fP,fA].forEach(function(el){ if(el) el.addEventListener('input', function(){
-      M.saveDetails(nowD());
-    }); });
+    [fN,fP,fA].forEach(function(el){ if(el) el.addEventListener('input', function(){ M.saveDetails(nowD()); }); });
   } else {
     det.innerHTML = '<div><b>الاسم:</b> ' + (d.name||'-') + '</div>' +
                     (physTotal ? '<div><b>العنوان:</b> ' + (d.addr||'-') + '</div><div><b>الموبايل:</b> ' + (d.phone||'-') + '</div>' : '');
   }
 
   function nowD(){
+    if(editable && orderReady){
+      return {name: d.name||'', phone: d.phone||'', addr: d.addr||'', service: d.service||'', deadline: d.deadline||'', details: d.details||''};
+    }
     var g = function(id){ var el = document.getElementById(id); return el ? (el.value||'').trim() : ''; };
     if(editable){
       return {name: g('coName'), phone: g('coPhone'), addr: g('coAddr'), service: d.service||'', deadline: d.deadline||'', details: d.details||''};

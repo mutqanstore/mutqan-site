@@ -1,7 +1,7 @@
 /* متقن — service worker
    الهدف: فتح سريع ومن غير نت، مع تحديث بيوصل فوراً (شبكة أولاً للصفحات).
    مش بيعترض أي طلب POST (فورم Formspree) ولا أي طلب على دومين تاني. */
-var VERSION = 'mutqan-v37';
+var VERSION = 'mutqan-v38';
 var CORE = ['./', './store/', './logo-mark.png', './favicon-192.png', './favicon-512.png', './apple-touch-icon.png', './manifest.json'];
 
 self.addEventListener('install', function (event) {
