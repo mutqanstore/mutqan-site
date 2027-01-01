@@ -182,6 +182,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var v = document.createElement('span');
       v.textContent = pair[1];
       v.style.color = '#0B1F1B';
+      if(pair[0] === 'رقم الموبايل'){ v.setAttribute('dir','ltr'); v.style.display = 'inline-block'; }
       line.appendChild(b); line.appendChild(v);
       sum.appendChild(line);
     });
