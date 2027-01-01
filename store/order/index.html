@@ -76,8 +76,8 @@
     </form>
 
     <div class="done" id="orderDone" hidden>
-      <h2>وصلنا طلبك ✓</h2>
-      <p>هنرد عليك على نفس رقم الواتساب بسعر ومدة واضحة في أقرب وقت.</p>
+      <h2>حصلت مشكلة في اختيار الخدمة</h2>
+      <p>ارجع لصفحة الخدمة واختارها تاني، أو كلّمنا على واتساب وهنكمل معاك.</p>
     </div>
   </div>
 </section>
@@ -130,7 +130,6 @@
   if(!f) return;
 
   var fields = [['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','المدة المطلوبة لتسليم المشروع؟'],['details','تفاصيل الطلب']];
-  var FS = 'https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var g = function(n){ var el=f.querySelector('[name="'+n+'"]'); return el ? (el.value||'').trim() : ''; };
@@ -151,11 +150,6 @@
     if(g('deadline')) data['المدة المطلوبة لتسليم المشروع؟'] = g('deadline');
     if(g('details')) data['تفاصيل الطلب'] = g('details');
 
-    var post = function(){
-      try{
-        fetch(FS, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
-      }catch(err){}
-    };
     var M = window.MUTQAN;
     var pid = (opt.getAttribute && opt.getAttribute('data-id')) || '';
     if(M && pid){
@@ -167,13 +161,11 @@
         if(hit){ hit.qty = 1; M.write(cart); }
         else { M.add(pid, 1); }
       }catch(err){}
-      post();
       var btn = f.querySelector('.btn-send');
       if(btn){ btn.disabled = true; btn.textContent = 'بنوديك على صفحة الدفع…'; }
       location.href = '/store/checkout/';
       return;
     }
-    post();
     var done = document.getElementById('orderDone');
     if(done){ f.hidden = true; done.hidden = false; done.scrollIntoView({block:'center'}); }
   });

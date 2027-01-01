@@ -216,24 +216,6 @@ document.addEventListener('DOMContentLoaded', function(){
     return true;
   }
 
-  function notify(method){
-    try{
-      var v = nowD();
-      var data = {
-        _subject: 'طلب جديد من سوق متقن',
-        'الاسم': v.name||'-',
-        'العنوان': v.addr||'-',
-        'الموبايل': v.phone||'-',
-        'طريقة الدفع': method,
-        'الأصناف': lines.join('\n'),
-        'المنتجات المشحونة': mailItems.length ? mailItems.join('\n') : '-',
-        'الإجمالي': (physTotal ? M.money(physTotal)+' د.أ' : '') + (physTotal && digTotal ? ' + ' : '') + (digTotal ? '$'+M.money(digTotal) : ''),
-        'المكسب المتوقع': physTotal ? M.money(profit) + ' د.أ' : '-'
-      };
-      fetch('https://formspree.io/f/mdezjeyl', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
-    }catch(e){}
-  }
-
   // ---- digital: PayPal + Payhip card ----
   var CARD_ICON = "<svg viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='5' width='20' height='14' rx='2.5'></rect><path d='M2 10h20'></path><path d='M6 15h4'></path></svg>";
   function payhipCartUrl(items){
@@ -278,13 +260,11 @@ document.addEventListener('DOMContentLoaded', function(){
     payhipWrap.addEventListener('click', function(e){
       var a = e.target.closest('a[data-ph], #phBtn'); if(!a) return;
       if(!checkDetails()){ e.preventDefault(); return; }
-      notify('كارت بنكي/ائتماني عبر بيهيب');
     });
     ppForm.addEventListener('submit', function(e){
       if(!checkDetails()){ e.preventDefault(); return; }
       var v = nowD(), c = document.getElementById('ppCustom');
       if(c) c.value = ('اسم: ' + v.name + ' | موبايل: ' + v.phone).slice(0, 250);
-      notify('باي بال');
     });
     if(digNote.textContent) digNote.hidden = false;
   }
@@ -297,7 +277,6 @@ document.addEventListener('DOMContentLoaded', function(){
                'طريقة الدفع: ' + m + '\n\n' +
                'الاسم: ' + (d.name||'-') + '\nالعنوان: ' + (d.addr||'-') + '\nالموبايل: ' + (d.phone||'-');
     wa.href = 'https://wa.me/962778839899?text=' + encodeURIComponent(text);
-    wa.addEventListener('click', function(){ notify('الدفع عند الاستلام'); });
     payCardSoon.hidden = false;
   }
 });
