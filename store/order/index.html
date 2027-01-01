@@ -130,40 +130,27 @@
   var FS = 'https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var data = {};
-    fields.forEach(function(p){
-      var el = f.querySelector('[name="'+p[0]+'"]');
-      if(!el) return;
-      var val = '';
-      if(el.tagName === 'SELECT'){ val = el.value || ''; }
-      else { val = el.value || ''; }
-      val = val.trim();
-      if(val){ data[p[0]] = val; }
-    });
-
-    // السعر ومدة التسليم بيتاخدوا تلقائي من الخدمة أو المنتج المختار
+    var g = function(n){ var el=f.querySelector('[name="'+n+'"]'); return el ? (el.value||'').trim() : ''; };
     var sel = f.querySelector('[name="service"]');
     var opt = sel ? (sel.options[sel.selectedIndex] || {}) : {};
     var price = (opt.getAttribute && opt.getAttribute('data-price')) || '';
     var cur = (opt.getAttribute && opt.getAttribute('data-cur')) || '';
     var delivery = (opt.getAttribute && opt.getAttribute('data-delivery')) || '';
-    if(price){ data.price = cur ? (price + ' ' + cur) : ('$' + price + ' USD'); }
-    if(delivery){ data.delivery = delivery; }
 
-    // نسخة عربية مقروءة من الطلب — بتظهر في إيميل Formspree زي ما هي
-    var sum = [];
-    if(data.name) sum.push('الاسم: ' + data.name);
-    if(data.phone) sum.push('واتساب: ' + data.phone);
-    if(data.service) sum.push('الخدمة: ' + data.service);
-    if(data.price || data.delivery) sum.push('السعر: ' + (data.price || '-') + ' — التسليم: ' + (data.delivery || '-'));
-    if(data.deadline) sum.push('محتاجه: ' + data.deadline);
-    if(data.details) sum.push('التفاصيل: ' + data.details);
-    if(sum.length) data['ملخص الطلب'] = sum.join('\n');
+    // أسماء الحقول عربية وبالترتيب اللي بيظهر في إشعار الواتساب والإيميل
+    var data = {};
+    data['_subject'] = 'طلب جديد من موقع متقن';
+    if(g('name'))    data['الاسم'] = g('name');
+    if(g('phone'))   data['رقم الواتساب'] = g('phone');
+    if(g('service')) data['الخدمة'] = g('service');
+    if(price)        data['السعر'] = cur ? (price + ' ' + cur) : ('$' + price + ' USD');
+    if(delivery)     data['التسليم'] = delivery;
+    if(g('deadline')) data['محتاجه امتى'] = g('deadline');
+    if(g('details')) data['تفاصيل الطلب'] = g('details');
+
     try{
-      data._subject = 'طلب جديد من موقع متقن';
       fetch(FS, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
     }catch(err){}
-    // إشعار واتساب بيتبعت تلقائي من Formspree على رقم المتجر، فمفيش نافذة واتساب للعميل.
     var done = document.getElementById('orderDone');
     if(done){ f.hidden = true; done.hidden = false; done.scrollIntoView({block:'center'}); }
   });
