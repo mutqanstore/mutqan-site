@@ -69,7 +69,7 @@
           <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-delivery="تحميل فوري بعد الدفع" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
         </select>
       </div>
-      <div class="field"><span>محتاجه امتى؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></div>
+      <div class="field"><span>المدة المطلوبة لتسليم المشروع؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></div>
       <div class="field"><span>تفاصيل الطلب</span><textarea name="details" rows="4" placeholder="اكتب باختصار: نوع المشروع، عدد الصفحات، أو أي نموذج يعجبك."></textarea></div>
       <button class="btn-send" type="submit">ارسل الطلب</button>
       <p class="formnote">هنا مفيش دفع: بنرد عليك بسعر ومدة واضحة على واتساب، وبعدها تدفع بأمان من صفحة الخدمة. بياناتك بتوصلنا على واتساب، ومش بنشاركها مع أي حد.</p>
@@ -126,7 +126,7 @@
   var f = document.getElementById('orderForm');
   if(!f) return;
 
-  var fields = [['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','محتاجه امتى؟'],['details','تفاصيل الطلب']];
+  var fields = [['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','المدة المطلوبة لتسليم المشروع؟'],['details','تفاصيل الطلب']];
   var FS = 'https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -145,7 +145,7 @@
     if(g('service')) data['الخدمة'] = g('service');
     if(price)        data['السعر'] = cur ? (price + ' ' + cur) : ('$' + price + ' USD');
     if(delivery)     data['التسليم'] = delivery;
-    if(g('deadline')) data['محتاجه امتى'] = g('deadline');
+    if(g('deadline')) data['المدة المطلوبة لتسليم المشروع؟'] = g('deadline');
     if(g('details')) data['تفاصيل الطلب'] = g('details');
 
     try{
