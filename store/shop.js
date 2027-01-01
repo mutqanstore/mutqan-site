@@ -90,6 +90,20 @@
     setTimeout(function(){ b.textContent = lbl; b.disabled = false; }, 1200);
   });
 
+  // «اطلب الخدمة» buttons that lead to the order page (never to the cart)
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-order-service]');
+    if(!b) return;
+    e.preventDefault();
+    var svc = b.getAttribute('data-order-service');
+    var grp = b.getAttribute('data-plan-group');
+    if(grp){
+      var id = planPick(grp);
+      if(id && CAT[id]) svc = CAT[id].t;
+    }
+    location.href = '/store/order/?service=' + encodeURIComponent(svc);
+  });
+
   // product page qty stepper + add / buy buttons
   var q = document.getElementById('qty');
   function qtyVal(){ return Math.max(1, parseInt((q && q.value) || '1', 10) || 1); }

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب الخدمة — سوق متقن</title>
+<meta name="description" content="اطلب خدمة أو منتج من متقن: اكتب اسمك ورقم واتسابك والخدمة اللي محتاجها، وبنرد عليك بسعر ومدة واضحة.">
+<meta name="theme-color" content="#0B1F1B">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/store/shop.css?v=9">
+<style>
+.formcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;max-width:640px}
+.formcard .field{margin-bottom:14px}
+.formcard .field span{display:block;font-size:13px;font-weight:600;color:#26332F;margin-bottom:6px}
+.formcard select{width:100%;font:inherit;font-size:14px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.formcard .btn-send{width:100%;margin-top:6px;border:0;cursor:pointer;font-family:inherit;background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:700}
+.formcard .btn-send:hover{background:var(--green2)}
+.formnote{font-size:13px;color:var(--muted);margin:12px 0 0;line-height:1.7}
+.done{background:#F1F7F3;border:1px solid #CDE4D8;border-radius:16px;padding:20px;max-width:640px}
+.done h2{margin:0 0 8px;font-size:19px}
+.done p{margin:0 0 12px;font-size:14px;color:#26332F}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/" aria-label="متقن — الصفحة الرئيسية"><img class="logo" src="/logo-full-cream.png?v=2" alt="متقن — MUTQAN" width="157" height="76"></a>
+      <nav><a href="/">الرئيسية</a><a href="/store/">الأقسام</a><a href="/#services">خدماتنا الرقمية</a><a href="/about/">من نحن</a><a href="/contact/">تواصل معنا</a></nav>
+      <a class="cartlink" href="/store/checkout/" aria-label="سلة الشراء"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.2l2.6 12.2h11.4l2.1-8.6H6.2"/></svg><span>السلة</span><b id="cartCount" class="badge">0</b></a>
+    </div>
+    <nav class="mnav" aria-label="تنقل الصفحات">
+      <a href="/">الرئيسية</a>
+      <a href="/store/">الأقسام</a>
+      <a href="/about/">من نحن</a>
+      <a href="/contact/">تواصل معنا</a>
+    </nav>
+    <div class="crumbs"><a href="/store/">الأقسام</a> <b>›</b> <span>اطلب الخدمة</span></div>
+    <h1>اطلب الخدمة</h1>
+    <p>اكتب طلبك هنا، وبنرد عليك على واتساب بسعر ومدة واضحة قبل أي دفع.</p>
+  </div>
+</header>
+
+<section class="sec">
+  <div class="wrap">
+    <form class="formcard" id="orderForm">
+      <div class="field"><span>الاسم</span><input type="text" name="name" required placeholder="اسمك"></div>
+      <div class="field"><span>رقم الواتساب</span><input type="tel" name="phone" required placeholder="+962 7X XXX XXXX" dir="ltr"></div>
+      <div class="field"><span>الخدمة</span>
+        <select name="service" id="serviceSelect" required>
+          <option value="">اختار الخدمة</option>
+          <option value="مساعد واتساب للرد على عملاء المتجر" data-price="49">مساعد واتساب للرد على عملاء المتجر — $49</option>
+          <option value="سيرة ذاتية مكتوبة لك بنظام ATS" data-price="19">سيرة ذاتية مكتوبة لك بنظام ATS — $19</option>
+          <option value="صفحة هبوط عربية" data-price="39">صفحة هبوط عربية — $39</option>
+          <option value="موقع تعريفي" data-price="79">موقع تعريفي — $79</option>
+          <option value="متجر إلكتروني" data-price="99">متجر إلكتروني — $99</option>
+          <option value="منصة تعليمية" data-price="149">منصة تعليمية — $149</option>
+          <option value="مونتاج فيديو قصير" data-price="19">مونتاج فيديو قصير — $19</option>
+          <option value="عمل فيديوهات وإعلانات بالذكاء الصناعي" data-price="79">عمل فيديوهات وإعلانات بالذكاء الصناعي — $79</option>
+          <option value="عرض تقديمي" data-price="19">عرض تقديمي — $19</option>
+          <option value="تفريغ صوتي مع ملخص" data-price="12">تفريغ صوتي مع ملخص — $12</option>
+          <option value="حزمة السيرة الذاتية بنظام ATS — لأي تخصص" data-price="11">حزمة السيرة الذاتية بنظام ATS — لأي تخصص — $11</option>
+          <option value="حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC" data-price="17">حزمة أسئلة مقابلات مهندسين صيانة أبراج الاتصالات ومهندسين الـNOC — $17</option>
+          <option value="حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة" data-price="11">حزمة السيرة الذاتية الخليجية لمهندس الاتصالات: ست تصاميم جاهزة — $11</option>
+        </select>
+      </div>
+      <div class="field"><span>محتاجه امتى؟</span><input type="text" name="deadline" placeholder="مثال: خلال أسبوع"></div>
+      <div class="field"><span>تفاصيل الطلب</span><textarea name="details" rows="4" placeholder="اكتب باختصار: نوع المشروع، عدد الصفحات، أو أي نموذج يعجبك."></textarea></div>
+      <button class="btn-send" type="submit">ابعت الطلب</button>
+      <p class="formnote">هنا مفيش دفع: بنرد عليك بسعر ومدة واضحة على واتساب، وبعدها تدفع بأمان من صفحة الخدمة. بياناتك بتوصلنا على واتساب، ومش بنشاركها مع أي حد.</p>
+    </form>
+
+    <div class="done" id="orderDone" hidden>
+      <h2>وصلنا طلبك ✓</h2>
+      <p>هنرد عليك على نفس رقم الواتساب بسعر ومدة واضحة. لو حابب تكمل الكلام حالًا، اضغط على واتساب.</p>
+      <a class="btn-lg btn-green" href="https://wa.me/962778839899" target="_blank" rel="noopener">كمّل على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<a class="float" href="https://wa.me/962778839899" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.58.25 1.04.4 1.4.51.59.19 1.12.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  <span class="flabel">واتساب</span>
+</a>
+
+<footer>
+  <div class="wrap frow">
+    <span>سوق متقن · © 2026</span>
+    <span><a href="/">الرئيسية</a> · <a href="/store/">الأقسام</a> · <a href="/about/">من نحن</a> · <a href="/contact/">تواصل معنا</a> · <a href="/store/checkout/">السلة</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var sel = document.getElementById('serviceSelect');
+  var q = {};
+  try{ (location.search||'').replace(/^\?/,'').split('&').forEach(function(p){ var kv=p.split('='); if(kv[0]) q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1]||'').replace(/\+/g,' ')); }); }catch(e){}
+  var want = (q.service || q.s || q.product || '').trim();
+  if(want && sel){
+    var hit = null;
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].value === want){ hit = sel.options[i]; break; }
+    }
+    if(!hit){
+      for(var j=0;j<sel.options.length;j++){
+        var v = sel.options[j].value;
+        if(v && (v.indexOf(want) === 0 || want.indexOf(v) === 0)){ hit = sel.options[j]; break; }
+      }
+    }
+    if(hit){ hit.selected = true; }
+    else {
+      var o = document.createElement('option');
+      o.value = want; o.textContent = want; o.selected = true;
+      sel.insertBefore(o, sel.options[1] || null);
+    }
+  }
+
+  var f = document.getElementById('orderForm');
+  if(!f) return;
+  var WA = 'https://wa.me/962778839899';
+  var fields = [['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','محتاجه امتى؟'],['details','تفاصيل الطلب']];
+  var FS = 'https://formspree.io/f/mdezjeyl';
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var lines = ['طلب جديد من موقع متقن'];
+    var data = {};
+    fields.forEach(function(p){
+      var el = f.querySelector('[name="'+p[0]+'"]');
+      if(!el) return;
+      var val, price = '';
+      if(el.tagName === 'SELECT'){
+        var opt = el.options[el.selectedIndex] || {};
+        val = el.value || '';
+        price = (opt.getAttribute && opt.getAttribute('data-price')) || '';
+      } else { val = el.value || ''; }
+      val = val.trim();
+      if(val){
+        lines.push(p[1] + ': ' + val); data[p[0]] = val;
+        if(price){ lines.push('السعر: $' + price + ' USD'); data['price'] = '$' + price + ' USD'; }
+      }
+    });
+    try{
+      data._subject = 'طلب جديد من موقع متقن';
+      fetch(FS, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
+    }catch(err){}
+    window.open(WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    var done = document.getElementById('orderDone');
+    if(done){ f.hidden = true; done.hidden = false; done.scrollIntoView({block:'center'}); }
+  });
+})();
+</script>
+<script src="/store/shop.js"></script>
+</body>
+</html>
