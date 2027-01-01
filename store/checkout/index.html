@@ -271,6 +271,7 @@ document.addEventListener('DOMContentLoaded', function(){
       if(c) c.value = ('اسم: ' + v.name + ' | موبايل: ' + v.phone).slice(0, 250);
       notify('باي بال');
     });
+    if(digNote.textContent) digNote.hidden = false;
   }
 
   // ---- physical: cash on delivery ----
