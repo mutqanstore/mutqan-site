@@ -123,6 +123,22 @@
   var f = document.getElementById('orderForm');
   if(!f) return;
   var WA = 'https://wa.me/962778839899';
+
+  // ---- إشعار واتساب تلقائي على رقم المتجر (CallMeBot) ----
+  // المفتاح بيتحط بعد ما وليد يفعّل القناة من موبايله مرة واحدة.
+  var CMB_KEY = '';
+  var CMB_PHONE = '+962778839899';
+  function notifyWhatsApp(lines){
+    if(!CMB_KEY) return false;
+    try{
+      var url = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(CMB_PHONE) +
+                '&text=' + encodeURIComponent(lines.join('\n').slice(0, 900)) +
+                '&apikey=' + encodeURIComponent(CMB_KEY) + '&source=mutqan-order';
+      var img = new Image();
+      img.src = url;
+      return true;
+    }catch(e){ return false; }
+  }
   var fields = [['name','الاسم'],['phone','رقم الواتساب'],['service','الخدمة'],['deadline','محتاجه امتى؟'],['details','تفاصيل الطلب']];
   var FS = 'https://formspree.io/f/mdezjeyl';
   f.addEventListener('submit', function(e){
@@ -148,7 +164,11 @@
       data._subject = 'طلب جديد من موقع متقن';
       fetch(FS, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data), keepalive:true})['catch'](function(){});
     }catch(err){}
-    window.open(WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    var pushed = notifyWhatsApp(lines);
+    if(!pushed){
+      // لحد ما قناة الواتساب تتفعّل: نافذة واتساب جاهزة كخطة بديلة
+      window.open(WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    }
     var done = document.getElementById('orderDone');
     if(done){ f.hidden = true; done.hidden = false; done.scrollIntoView({block:'center'}); }
   });
