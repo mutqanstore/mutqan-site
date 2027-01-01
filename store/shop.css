@@ -48,7 +48,7 @@ h2{font-size:23px;margin:0 0 6px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
 .price{font-weight:700;color:var(--green2);font-size:17px}
 .price small{font-weight:400;font-size:11.5px;color:var(--muted)}
-.buy{background:var(--ink);color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600}
+.buy{background:var(--ink);color:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;box-sizing:border-box;height:36px;line-height:22px;display:inline-flex;align-items:center;justify-content:center}
 .buy:hover{background:var(--green2)}
 .soon-wrap{background:#FBF7EE;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .soon-grid{display:grid;grid-template-columns:1fr;gap:14px}
@@ -138,7 +138,7 @@ footer a{color:#CFE3DC}
 .qty input{width:44px;height:40px;border:0;text-align:center;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
 .btnrow{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .btnrow .btn-lg{width:100%}
-.btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;border:0;font-family:inherit}
+.btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:600;cursor:pointer;border:0;font-family:inherit;box-sizing:border-box;height:52px;line-height:26px}
 .btn-solid{background:var(--ink);color:#fff}
 .btn-solid:hover{background:var(--green2)}
 .btn-green{background:#13795B;color:#fff}

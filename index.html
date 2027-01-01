@@ -90,9 +90,9 @@ ul.inc li::before{content:"";position:absolute;inset-inline-start:3px;top:.62em;
 .rev{font-size:12.5px;color:var(--green2);font-weight:600;margin:0 0 10px}
 .excl{display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:500;line-height:22px;color:#5B5344;background:#FDF7F4;border:1px solid #E11D2E;border-radius:12px;padding:11px 12px;margin:auto 0 0}
 .excl+.buy{margin-top:8px}
-.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;font-weight:600;font-size:15px;transition:background .15s}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:12px;font-weight:600;font-size:15px;transition:background .15s;box-sizing:border-box;height:46px;line-height:22px}
 .buy:hover{background:var(--green2)}
-.buy-alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:8px}
+.buy-alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-top:8px;box-sizing:border-box;height:46px}
 .buy-alt:hover{background:rgba(11,31,27,.07)}
 .planpick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
 .planopt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px;background:#fff;transition:border-color .12s,background .12s}
@@ -139,7 +139,7 @@ button.buy{font-family:inherit;border:0;cursor:pointer;width:100%}
 .hidden-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .order-form .submit{margin-top:16px;width:100%;justify-content:center;border:0;cursor:pointer}
 .form-note{font-size:12px;color:var(--muted);margin:10px 0 0}
-.orderlink{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;background:none;border:2px solid var(--ink);border-radius:12px;padding:12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;font-weight:600;transition:background .15s}
+.orderlink{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;background:none;border:2px solid var(--ink);border-radius:12px;padding:12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;font-weight:600;transition:background .15s;box-sizing:border-box;height:46px;line-height:22px}
 .orderlink:hover{background:rgba(11,31,27,.07)}
 
 footer{background:#0B1F1B;color:#9FB5AE;font-size:13.5px;padding:26px 0 76px}
