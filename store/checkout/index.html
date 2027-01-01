@@ -168,6 +168,21 @@ document.addEventListener('DOMContentLoaded', function(){
       (physTotal ? '<div class="field"><label for="coAddr">العنوان</label><textarea id="coAddr" autocomplete="street-address"></textarea></div>' : '') +
       '<div class="field"><label for="coPhone">رقم الموبايل</label><input id="coPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+962 7X XXX XXXX" required></div>' +
       '<p class="err" id="coErr" hidden></p>';
+    if(d.service || d.deadline || d.details){
+      var extraBox = document.createElement('div');
+      extraBox.className = 'small';
+      extraBox.style.cssText = 'margin-top:12px;line-height:1.9;border-top:1px solid var(--line);padding-top:10px';
+      [['الخدمة', d.service], ['المدة المطلوبة', d.deadline], ['تفاصيل الطلب', d.details]].forEach(function(pair){
+        if(!pair[1]) return;
+        var line = document.createElement('div');
+        var b = document.createElement('b');
+        b.textContent = pair[0] + ': ';
+        line.appendChild(b);
+        line.appendChild(document.createTextNode(pair[1]));
+        extraBox.appendChild(line);
+      });
+      det.appendChild(extraBox);
+    }
     var fN = document.getElementById('coName'),
         fP = document.getElementById('coPhone'), fA = document.getElementById('coAddr');
     if(fN && d.name) fN.value = d.name;
@@ -184,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function(){
   function nowD(){
     var g = function(id){ var el = document.getElementById(id); return el ? (el.value||'').trim() : ''; };
     if(editable){
-      return {name: g('coName'), phone: g('coPhone'), addr: g('coAddr')};
+      return {name: g('coName'), phone: g('coPhone'), addr: g('coAddr'), service: d.service||'', deadline: d.deadline||'', details: d.details||''};
     }
     return {name: d.name||'', phone: d.phone||'', addr: d.addr||''};
   }
