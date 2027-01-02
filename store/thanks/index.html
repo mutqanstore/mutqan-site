@@ -41,7 +41,12 @@
       <h2 style="margin:0 0 10px">شكراً — تم استلام طلبك</h2>
       <p class="small" style="margin:0 0 14px">لو دفعت بباي بال، الإيصال وصلك على إيميلك من باي بال، وبنبعتلك تفاصيل التسليم على نفس الإيميل.
       لو دفعت بالكارت عن طريق بيهيب، الإيصال جالك من بيهيب وملفات التحميل بقت متاحة على نفس الصفحة.</p>
-      <a class="btn-lg btn-green" href="/store/">رجوع للمتجر</a>
+      <div id="thxOrder" style="text-align:right;margin:6px 0 16px;display:none">
+        <p class="small" style="margin:0 0 8px;font-weight:600;color:#0E5E46">طلبك:</p>
+        <div id="thxOrderBody" class="small" style="line-height:1.9;color:#111"></div>
+      </div>
+      <a class="btn-lg btn-green" id="waSend" href="https://wa.me/962778839899" target="_blank" rel="noopener" style="margin-bottom:10px">ابعت تفاصيل طلبك على واتساب</a>
+      <a class="btn-lg" href="/store/" style="display:inline-block">رجوع للمتجر</a>
     </div>
   </div>
 </section>
@@ -55,6 +60,24 @@
     <span><a href="/">الرئيسية</a> · <a href="/store/">الأقسام</a> · <a href="/about/">من نحن</a> · <a href="/contact/">تواصل معنا</a> · <a href="/store/checkout/">السلة</a></span>
   </div>
 </footer>
-<script src="/store/shop.js?v=12"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var M=window.MUTQAN; if(!M) return;
+  var c=M.read(), d=M.readDetails();
+  if(c.length){
+    var box=document.getElementById('thxOrder'), body=document.getElementById('thxOrderBody');
+    var html=c.map(function(i){ return '<div>'+i.title+' × '+(i.qty||1)+' — $'+M.money((i.price||0)*(i.qty||1))+'</div>'; }).join('');
+    if(d.name) html+='<div>الاسم: '+d.name+'</div>';
+    if(d.phone) html+='<div>الموبايل: <span dir="ltr">'+d.phone+'</span></div>';
+    if(d.service) html+='<div>الخدمة: '+d.service+'</div>';
+    if(d.deadline) html+='<div>المدة المطلوبة: '+d.deadline+'</div>';
+    if(d.details) html+='<div>تفاصيل الطلب: '+d.details+'</div>';
+    body.innerHTML=html; box.style.display='block';
+  }
+  var wa=document.getElementById('waSend');
+  if(wa && M.waOrderText){ wa.href='https://wa.me/962778839899?text='+encodeURIComponent(M.waOrderText()); }
+});
+</script>
+<script src="/store/shop.js?v=13"></script>
 </body>
 </html>

@@ -67,6 +67,7 @@
         </form>
         <div id="payhipWrap" style="margin-top:10px"></div>
         <p class="small" style="margin:12px 0 0" id="digTotalLine"></p>
+        <a class="small" id="waSend" href="https://wa.me/962778839899" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;color:#0E5E46;font-weight:600">بعد الدفع: ابعت تفاصيل طلبك على واتساب</a>
       </div>
 
       <div class="paybox" id="payCOD" hidden>
@@ -281,6 +282,9 @@ document.addEventListener('DOMContentLoaded', function(){
     if(digNote.textContent) digNote.hidden = false;
   }
 
+  var waSend=document.getElementById('waSend');
+  if(waSend && M.waOrderText){ waSend.href='https://wa.me/962778839899?text='+encodeURIComponent(M.waOrderText()); }
+
   // ---- physical: cash on delivery ----
   if(phys.length){
     payCOD.hidden = false;
@@ -299,6 +303,6 @@ document.addEventListener('DOMContentLoaded', function(){
     <span><a href="/">الرئيسية</a> · <a href="/store/">الأقسام</a> · <a href="/about/">من نحن</a> · <a href="/contact/">تواصل معنا</a> · <a href="/store/checkout/">السلة</a></span>
   </div>
 </footer>
-<script src="/store/shop.js?v=12"></script>
+<script src="/store/shop.js?v=13"></script>
 </body>
 </html>
